@@ -1,0 +1,163 @@
+<div class="bg-slate-200 flex h-screen">
+  <app-left-aside></app-left-aside>
+   <!-- /Sidebar -->
+ 
+   <div class="flex h-full w-full flex-col">
+     <!-- Navbar -->
+     <app-admin-header></app-admin-header>
+     <!-- /Navbar -->
+ 
+      <section class="mt-12 overflow-hidden" >
+        <main id="dashboard-main" class="h-[calc(100vh-10rem)] overflow-auto px-4 py-10">
+          <div class=" max-w-96 sm:max-w-4xl mx-auto border-t-4 border-blue-700 rounded-lg bg-white shadow-lg p-8">
+            <div class="sm:text-xl text-[12px] text-blue-700 font-bold mb-2">Organisation Details</div>
+            <div class="w-12 h-1 bg-blue-600 mb-4"></div>
+            <form [formGroup]="organisationForm">
+              <div class="space-y-6">
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
+                  <div>
+                    <label for="Organisation" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Organisation
+                      Name: <span class="text-red-700">*</span></label>
+                    <input type="text" id="Organisation" formControlName="organisationName"
+                      [(ngModel)]="organisationName"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="Organisation" value="" placeholder="Enter Your Organisation Name">
+                  </div>
+                  <div>
+                    <label for="Email" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Email: <span
+                        class="text-red-700">*</span></label>
+                    <input type="text" formControlName="email" [(ngModel)]="email" id="Email"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="Email"
+                      value="" placeholder="Enter Your Email">
+                  </div>
+                  <div>
+                    <label class="text-gray-800 text-sm  block">Password</label>
+                    <div class="relative flex items-center">
+                      <input name="password" #password id="password" (keyup)="onTrim()" formControlName="password" [(ngModel)]="passwordValue"
+                        type="password" autocomplete="off" required
+                        class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                        placeholder="Enter password" />
+                      <div class="absolute inset-y-0 right-0 flex items-center px-2">
+                        <input class="hidden js-password-toggle" id="toggle" type="checkbox" />
+                        <label (click)='showHidePassword()'
+                          class="bg-gray-300 hover:bg-gray-400 rounded px-2 py-1 text-sm text-gray-600 font-mono cursor-pointer js-password-label"
+                          for="toggle">{{ showPassword ? 'Hide' : 'Show' }}</label>
+                      </div>
+                    </div>
+                  </div>
+                
+
+                </div>
+
+
+
+
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
+                    <div>
+                    <label for="Mobilenumber" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Mobile Number:
+                      <span class="text-red-700">*</span></label>
+                    <input type="text" formControlName="mobileNumber" [(ngModel)]="mobileNumber" id="Mobilenumber"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="Mobilenumber" value="" placeholder="Enter Your Mobile Number">
+                  </div>
+                 
+                  <div>
+                    <label for="Gstno" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">GST Number: <span
+                        class="text-red-700">*</span></label>
+                    <input type="text" id="Gstno" formControlName="gstNumber" [(ngModel)]="gstNumber"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="Gstno"
+                      value="" placeholder="Enter Your GST Number">
+                  </div>
+                  <div>
+                    <div>
+                      <label for="Aadhaar" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Aadhaar Number:
+                        <span class="text-red-700">*</span></label>
+                      <input type="text" id="Aadhaar" formControlName="aadhaarNumber" [(ngModel)]="aadhaarNumber"
+                        class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                        name="Aadhaar" value="" placeholder="Enter Your Aadhaar Number">
+                    </div>
+                    <!-- <div><label for="language" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Language</label>
+              <div class="flex flex-wrap items-center border rounded-md xs:p-2 bg-white">
+                <span class="bg-[#D9F99D] text-[#4D7C0F] px-1 py-0 xs:px-2 xs:py-1 rounded m-1 text-xs xs:text-sm flex items-center">Arabic<button class="ml-1 text-[#4D7C0F] focus:outline-none" type="button">×</button></span><input type="text" placeholder="Add language" class="flex-grow outline-none py-2 w-2/3 text-sm xs:ml-2" value="">
+              </div>
+            </div> -->
+            
+                  </div>
+                </div>
+
+ <div class="grid sm:grid-cols-2 grid-cols-1 gap-6">
+                <div>
+                  <label for="Address" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Address: </label>
+                  <textarea type="text" id="Address" formControlName="address" [(ngModel)]="address"
+                    class="h-[158px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="Address"
+                    value="" placeholder="Enter Your Address"></textarea>
+                </div>
+
+                <div class="md:w-full ">
+                  <div class="sm:col-span-3">
+                    <label for="first-name"
+                      class="block  text-sm font-medium text-gray-900 dark:text-white">Organization
+                      Image</label>
+                    <div
+                      class=" rounded-lg border border-dashed border-gray-900/25 px-6 py-2 dark:focus:border-indigo-700 dark:border-indigo-300 dark:bg-gray-800">
+                      <div class="text-center">
+                        <div class="image_section">
+                          <div class="image_main">
+                            <div class="image_ulpod " *ngIf="profilemain">
+
+                              <mat-icon>photo_camera</mat-icon>
+                              <div class="dragdrop dragdrop_sell   form-group audio boxs">
+                                <input [disabled]="isDisabled" type="file" id="uploadthumb" type="file" id="thumbnail"
+                                  name="image1" class="file" accept="image/*" (change)="profilePicture($event)"
+                                  formControlName="profilePicture" />
+                              </div>
+                            </div>
+                          </div>
+                          <div class="imgnoteImage" *ngIf="profilePictures">
+                            <img [src]="imgUrl+'/'+profilePictures" style="height: 100px;">
+                            <br />
+                            <a (click)="onRemoveOnClose('thumb_image',0)">Remove</a>
+                          </div>
+                          <div class="" *ngIf="thumbnailPreview">
+                            <div class="boxClose imgBox imgsellbox">
+                              <div class=" imgnoteImage" style="height: 41%; width: 157%;">
+                                <img [src]="thumbnailPreview" style="height: 100px;">
+                                <br />
+                                <a (click)="onRemoveOnClose('thumb_image',0)" class="closeBtn">Remove</a>
+                              </div>
+
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+ </div>
+
+
+
+
+              </div>
+
+
+
+              <div class="mt-8 pt-6 border-t border-gray-200 flex justify-end">
+              
+                <button type="submit" *ngIf="saveBtn==0" (click)="onEdit()"
+                  class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Update</button>
+
+              </div>
+            </form>
+          </div>
+       </main>
+        </section>
+   </div>
+ </div>
+
+
+
+
+
+

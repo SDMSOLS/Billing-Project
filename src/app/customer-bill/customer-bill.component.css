@@ -1,0 +1,178 @@
+.top{
+  display: flex;
+  justify-content: space-between;
+  justify-content: center;
+  justify-items: center;
+}
+h4.text-con {
+  width: 70%;
+  font-size: 18px;
+  text-align: center;
+  font-weight: 800;
+}
+img.logoin {
+  height: 95px;
+  width: 95px;
+}
+.dets{
+  display: flex;
+  justify-content: space-around;
+ 
+}
+.dtcon {
+  display: flex;
+  justify-content: flex-start;
+  font-size: 20px;
+}
+
+.lfalg {
+  position: relative;
+  left: 18px;
+}
+.lfalg1 {
+  position: relative;
+  left: 48px;
+}
+.lfalg2 {
+  position: relative;
+  left: 18px;
+}
+.lfalg3 {
+  position: relative;
+  left: 12px;
+}
+.lfalg4 {
+  position: relative;
+  left: 12px;
+}
+
+.lfalg6 {
+  position: relative;
+  left: 28px;
+}
+.lfalg7 {
+  position: relative;
+  left: 69px;
+}
+.itemsec {
+  
+  width: 80%;
+  margin: 0 auto;
+  position: relative;
+
+}
+
+.algcn{
+  text-align: center;
+}
+/* .top{
+margin-bottom: -15px;
+border-top: 2px solid red;
+} */
+/* .bottom{
+margin-top: -60px;
+border-top: 2px solid red;
+} */
+tbody.total {
+  height: 395px;
+  /* border-top: 2px solid black; */
+}
+.gsts {
+  display: flex;
+  justify-content: space-between;
+}
+.tax {
+  position: relative;
+  top: -165px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.gst {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  top: -205px;
+}
+.gst1 {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  top: -185px;
+}
+.gst2 {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  top: -135px;
+}
+hr.tahr {
+  position: relative;
+  top: -138px;
+  width: 45%;
+  left: 293px;
+}
+
+.gst3 {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  top: -125px;
+  font-size: 20px;
+}
+hr.tahr1 {
+  position: relative;
+  top: -118px;
+  width: 45%;
+  left: 498px;
+  border: 1px solid;
+}
+hr.tahr2 {
+  border: 1px dashed;
+  width: 80%;
+  display: flex;
+  justify-content: flex-start;
+  position: relative;
+  top: -148px;
+  right: 100px;
+}
+.amt {
+border-collapse: collapse;
+width: 100%;
+}
+
+.amt1, .amt2 {
+padding: 8px;
+text-align: left;
+border-bottom: 1px solid #ddd;
+}
+.amt1, .amt4 {
+/* padding: 8px;
+text-align: left; */
+border-bottom: 1px solid #ddd;
+}
+.amount {
+  border: 1px solid;
+  position: relative;
+  top: -120px;
+}
+.sig1 {
+  display: flex;
+  position: relative;
+  top: -135px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.sig2 {
+  display: flex;
+  justify-content: end;
+  top: -170px;
+  font-size: 18px;
+  font-weight: 600;
+  position: relative;
+}
+.down {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  top: -118px;
+}

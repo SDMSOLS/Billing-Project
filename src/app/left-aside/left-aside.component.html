@@ -1,0 +1,153 @@
+<aside class="fixed z-50 md:relative">
+  <!-- Sidebar -->
+  <input type="checkbox" class="peer hidden" id="sidebar-open" />
+  <label
+    class="peer-checked:rounded-full peer-checked:p-2 peer-checked:right-6 peer-checked:bg-gray-600 peer-checked:text-white absolute top-8 z-20 mx-4 cursor-pointer md:hidden"
+    for="sidebar-open">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+      stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </label>
+  <nav aria-label="Sidebar Navigation"
+    class="peer-checked:w-64 left-0 z-10 flex h-screen w-0 flex-col overflow-hidden bg-blue-900 text-white transition-all md:h-screen md:w-64 lg:w-72 overflow-y-auto">
+    <div class="bg-blue-600 mt-5 py-4 pl-10  md:mt-10">
+      <img src="assets/logo-2.png" class=" w-32  rounded-lg">
+      <!-- <span class="">
+          <span class="mr-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-red-600 align-bottom text-2xl font-bold">O</span>
+          <span class="text-xl">disha Bytes</span>
+        </span> -->
+    </div>
+    <ul *ngIf="role=='9'" class="mt-8 space-y-3 md:mt-10">
+      <!-- <li class="relative">
+        <button (click)="userQuestionCreateClick()"
+          class="focus:bg-blue-700 hover:bg-blue-700 flex w-full space-x-2 rounded-md px-10 py-4  focus:outline-none">
+          <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-category-2" width="24"
+              height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M14 4h6v6h-6z" />
+              <path d="M4 14h6v6h-6z" />
+              <path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+              <path d="M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+            </svg> </span><span class="">Password Reset Questionnaire</span>
+        </button>
+        <svg class="text-slate-200 absolute -right-1 -top-1/2 z-10 hidden h-32 w-8 md:block"
+          xmlns="http://www.w3.org/2000/svg" viewBox="399.349 57.696 100.163 402.081" width="1em" height="4em">
+          <path fill="currentColor"
+            d="M 499.289 57.696 C 499.289 171.989 399.349 196.304 399.349 257.333 C 399.349 322.485 499.512 354.485 499.512 458.767 C 499.512 483.155 499.289 57.696 499.289 57.696 Z" />
+        </svg>
+      </li> -->
+      <li class="relative">
+        <button (click)="partyDetailsClick()"
+          class="focus:bg-blue-700 hover:bg-blue-700 flex w-full space-x-2 rounded-md px-10 py-4 text-gray-300 focus:outline-none">
+          <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-users" width="24"
+              height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+              <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
+            </svg></span><span class="">Party Details</span>
+        </button>
+      </li>
+      <li class="relative">
+        <button (click)="itemClick()"
+          class="focus:bg-blue-700 hover:bg-blue-700 flex w-full space-x-2 rounded-md px-10 py-4  focus:outline-none">
+          <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-category-2" width="24"
+              height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M14 4h6v6h-6z" />
+              <path d="M4 14h6v6h-6z" />
+              <path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+              <path d="M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+            </svg> </span><span class="">Product</span>
+        </button>
+        <svg class="text-slate-200 absolute -right-1 -top-1/2 z-10 hidden h-32 w-8 md:block"
+          xmlns="http://www.w3.org/2000/svg" viewBox="399.349 57.696 100.163 402.081" width="1em" height="4em">
+          <path fill="currentColor"
+            d="M 499.289 57.696 C 499.289 171.989 399.349 196.304 399.349 257.333 C 399.349 322.485 499.512 354.485 499.512 458.767 C 499.512 483.155 499.289 57.696 499.289 57.696 Z" />
+        </svg>
+      </li>
+      <li class="relative">
+        <button (click)="bagDetailsClick()"
+          class="focus:bg-blue-700 hover:bg-blue-700 flex w-full space-x-2 rounded-md px-10 py-4  focus:outline-none">
+          <span> <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg> </span><span class="">Bag Details</span>
+        </button>
+        <svg class="text-slate-200 absolute -right-1 -top-1/2 z-10 hidden h-32 w-8 md:block"
+          xmlns="http://www.w3.org/2000/svg" viewBox="399.349 57.696 100.163 402.081" width="1em" height="4em">
+          <path fill="currentColor"
+            d="M 499.289 57.696 C 499.289 171.989 399.349 196.304 399.349 257.333 C 399.349 322.485 499.512 354.485 499.512 458.767 C 499.512 483.155 499.289 57.696 499.289 57.696 Z" />
+        </svg>
+      </li>
+      <li class="relative">
+        <button (click)="invoiceGenerateClick()"
+          class="focus:bg-blue-700 hover:bg-blue-700 flex w-full space-x-2 rounded-md px-10 py-4 text-gray-300 focus:outline-none">
+          <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-writing" width="24"
+              height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2z" />
+              <path d="M16 7h4" />
+              <path d="M18 19h-13a2 2 0 1 1 0 -4h4a2 2 0 1 0 0 -4h-3" />
+            </svg></span><span class="">Invoice Generate</span>
+        </button>
+      </li>
+
+      <!-- <li class="relative">
+        <button (click)="labReportGenerateClick()"
+          class="focus:bg-blue-700 hover:bg-blue-700 flex w-full space-x-2 rounded-md px-10 py-4 text-gray-300 focus:outline-none">
+          <span> <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-white group-hover:text-gray-500"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round"
+                d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605" />
+            </svg></span><span class="">Lab Report</span>
+        </button>
+      </li> -->
+      <li class="relative">
+        <button (click)="remittanceReportClick()"
+          class="focus:bg-blue-700 hover:bg-blue-700 flex w-full space-x-2 rounded-md px-10 py-4  focus:outline-none">
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+              style="margin-right: 8px">
+              <path fill="none" stroke="currentColor" stroke-width="2"
+                d="M16 7h3v4h-3zm-7 8h11M9 11h4M9 7h4M6 18.5a2.5 2.5 0 1 1-5 0V7h5.025M6 18.5V3h17v15.5a2.5 2.5 0 0 1-2.5 2.5h-17" />
+            </svg> </span><span class="">Remittance Report</span>
+        </button>
+        <svg class="text-slate-200 absolute -right-1 -top-1/2 z-10 hidden h-32 w-8 md:block"
+          xmlns="http://www.w3.org/2000/svg" viewBox="399.349 57.696 100.163 402.081" width="1em" height="4em">
+          <path fill="currentColor"
+            d="M 499.289 57.696 C 499.289 171.989 399.349 196.304 399.349 257.333 C 399.349 322.485 499.512 354.485 499.512 458.767 C 499.512 483.155 499.289 57.696 499.289 57.696 Z" />
+        </svg>
+      </li>
+      <li class="relative">
+        <button (click)="productParameterDetailsClick()"
+          class="focus:bg-blue-700 hover:bg-blue-700 flex w-full space-x-2 rounded-md px-10 py-4  focus:outline-none">
+          <span><svg class="mr-3 h-6 w-6 text-white group-hover:text-gray-500" xmlns="http://www.w3.org/2000/svg"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+            </svg> </span><span class="">Product Parameter</span>
+        </button>
+        <svg class="text-slate-200 absolute -right-1 -top-1/2 z-10 hidden h-32 w-8 md:block"
+          xmlns="http://www.w3.org/2000/svg" viewBox="399.349 57.696 100.163 402.081" width="1em" height="4em">
+          <path fill="currentColor"
+            d="M 499.289 57.696 C 499.289 171.989 399.349 196.304 399.349 257.333 C 399.349 322.485 499.512 354.485 499.512 458.767 C 499.512 483.155 499.289 57.696 499.289 57.696 Z" />
+        </svg>
+      </li>
+    </ul>
+    <div class="my-6 mt-auto ml-10 flex cursor-pointer">
+      <!-- <div>
+          <img class="h-12 w-12 rounded-full" src="https://odishabytes.com/wp-content/uploads/2020/05/WhatsApp-Image-2020-05-14-at-8.17.20-PM-150x150.jpeg" />
+        </div> -->
+      <div class="ml-3">
+        <div class="">{{userName}}</div>
+        <div class="text-sm text-gray-300">Bhubaneswar, India</div>
+      </div>
+    </div>
+  </nav>
+</aside>

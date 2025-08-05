@@ -1,0 +1,22 @@
+
+.gst {
+    position: relative;
+    left: -8px;
+}
+span.lgg {
+    position: relative;
+    top: 160px;
+    left: 222px;
+    color: #ff0000;
+}
+
+@media (max-width:768px) {
+
+    span.lgg {
+    position: relative;
+    top: 145px;
+    left: 148px;
+    color: #ff0000;
+}
+    
+}

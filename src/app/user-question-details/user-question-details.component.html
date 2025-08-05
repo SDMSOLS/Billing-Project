@@ -1,0 +1,51 @@
+<app-header></app-header>
+<section>
+    <div class="flex justify-center">
+    <!-- <img style="position: relative;top: 20px;"  src="assets/peta.png" alt="logo"> -->
+</div>
+<h2 class="text-3xl text-center font-bold text-[#0844a4] mb-4 mt-4">Fill your details</h2>
+<div class="bg-white  rounded-lg px-8 py-6 mx-auto my-8 max-w-2xl">
+    <!-- <h2 class="text-2xl font-medium mb-4">Compassionate Citizen Post Workshop Instructor Form (ENG)</h2> -->
+    <form [formGroup]="userQuestionForm">
+        
+        <div class="mb-4">
+            <label for="message" class="block text-gray-700 font-medium mb-2">Full Name <span
+                class="text-red-600">*</span>
+            </label>
+    
+    
+            <div
+              class="w-full transform border-b-2 bg-transparent text-lg duration-300 focus-within:border-indigo-500 ">
+              <input type="text" placeholder="fullName" [(ngModel)]="fullName"
+                formControlName="fullName"
+                class="w-full border-none bg-transparent outline-none  focus:outline-none" />
+            </div>
+          </div>
+          <!-- <div class="mb-4">
+            <label for="message" class="block text-gray-700 font-medium mb-2">Instructor Name <span
+                class="text-red-600">*</span>
+            </label>
+    
+            <div
+              class="w-full transform border-b-2 bg-transparent text-lg duration-300 focus-within:border-indigo-500">
+              <input type="text" formControlName="instructorName"
+                class="w-full border-none bg-transparent outline-none  focus:outline-none" />
+            </div>
+          </div> -->
+       
+        <div class="mb-4" *ngFor="let userQuestion of selectedQuestions; let i = index">
+            <label for="answer1" class="block text-gray-700 font-medium mb-2">{{i+1}}. {{userQuestion.question}}  <span class="text-red-600">*</span>
+            </label>
+                  
+                <div class="w-full transform border-b-2 bg-transparent text-lg duration-300 focus-within:border-indigo-500 md:w-96">
+                    <input type="text" placeholder="Your answer"  (keyup)="putTheAns(userQuestion,$event)"  class="w-full border-none"/>
+                </div>
+            </div>
+     
+            <!--   -->
+            <button type="submit" (click)="CallClick()"  class="bg-[#0844a4] text-white px-4 py-2 rounded-lg hover:bg-[#0b5ed7]">Submit</button>
+
+    </form>
+</div>
+</section>
+<app-footer></app-footer> 

@@ -1,0 +1,257 @@
+<div class="bg-slate-200 flex h-screen">
+  <app-left-aside></app-left-aside>
+  <!-- /Sidebar -->
+
+  <div class="flex h-full w-full flex-col">
+    <!-- Navbar -->
+    <app-admin-header></app-admin-header>
+    <!-- /Navbar -->
+
+    <!-- Main -->
+    <div class="h-full overflow-hidden md:pl-10">
+      <main id="dashboard-main" class="h-[calc(100vh-10rem)] overflow-auto px-4 py-10">
+        <section class="bg-white p-1 xs:p-8">
+          <div class=" max-w-96 sm:max-w-4xl mx-auto border-t-4 border-blue-700 rounded-lg bg-white shadow-lg p-8">
+            <div class="sm:text-xl text-[12px] text-blue-700 font-bold mb-2">Add Product Parameter Details</div>
+            <div class="w-12 h-1 bg-blue-600 mb-4"></div>
+            <form [formGroup]="ProductParameterForm">
+              <div class="space-y-6">
+                <div class="grid sm:grid-cols-2 grid-cols-1 gap-6">
+                  <div>
+                    <label for="Organisation" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Product Name:
+                      <span class="text-red-700">*</span></label>
+                    <select formControlName="productId" [(ngModel)]="productId"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let productLst of productList" [value]="productLst.id"> {{ productLst.text }}
+                      </option>
+                    </select>
+
+
+
+
+                  </div>
+                  <div>
+                    <label for="Email" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Product Type: <span
+                        class="text-red-700">*</span></label>
+                    <select formControlName="productType" [(ngModel)]="productType"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let productTypeLstValue of productTypeValueList"
+                        [value]="productTypeLstValue.text"> {{ productTypeLstValue.text }}</option>
+                    </select>
+                  </div>
+
+
+                </div>
+
+
+                <div class="float-right mt-2 ">
+                  <button type="" (click)="addParameterList()" class="rounded-md p-2 text-blue-700 font-bold">
+                    + ADD MORE
+                  </button>
+                </div><br>
+
+                <div formArrayName="courses" class="mt-5">
+                  <div *ngFor="let course of getCourses(ProductParameterForm); let i = index" [formGroupName]="i"
+                    style="background-image: url(../../../assets/images/regi.jpeg)"
+                    class="mt-12 relative border border-gray-100 space-y-3 max-w-screen-md mx-auto rounded-md bg-white p-6 shadow-xl lg:p-10">
+                    <div class="p-2 text-blue-700 font-medium text-xl"><b>Parameter:{{i+1}}</b></div>
+                    <div class="grid gap-6 grid-cols-1 md:grid-cols-2">
+                      <div>
+                        <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1 "> Name: </label>
+                        <input type="text" placeholder="7.1 to 10 (Rs 100 Per point/ MT )" formControlName="name"
+                          class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                      </div>
+                      <div>
+                        <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1 "> Range Value: </label>
+                        <input type="text" placeholder="Enter Condition:19<=24" formControlName="rangeValue"
+                          class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+
+                      </div>
+                     
+                    </div>
+                      <div class="grid gap-6 grid-cols-1 md:grid-cols-2">
+                   
+                      <div>
+                        <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1 "> Price: <span
+                            class="text-sm text-gray-400"></span> </label>
+                        <input type="text" placeholder="price per MT" formControlName="price"
+                          class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+
+                      </div>
+                        <div>
+                        <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1 "> Flat Calculation: <span
+                            class="text-sm text-gray-400"></span> </label>
+                         <select formControlName="flatCalculation" [(ngModel)]="flatCalculation"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let flatType of flatCalculationTypeList" [value]="flatType.text"> {{ flatType.text }}
+                      </option>
+                    </select>
+
+                      </div>
+                    </div>
+
+
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-gray-200 flex justify-end">
+                <button type="submit" *ngIf="saveBtn==1"
+                  class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+                  (click)="onClick()">Submit</button>
+                <!-- <button type="submit" *ngIf="saveBtn==0" (click)="onEdit()"
+                  class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Update</button> -->
+
+              </div>
+            </form>
+          </div>
+          <div class=" max-w-96 sm:max-w-4xl container mx-auto px-4 py-8">
+            <!-- User Table -->
+            <div class="overflow-x-auto bg-white rounded-lg shadow">
+              <table class="w-full table-auto">
+                <thead>
+                  <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                    <th class="py-3 px-3 text-left">Sl.No</th>
+                    <th class="py-3 px-3 text-left">Product Name</th>
+                    <th class="py-3 px-3 text-left">Product Type</th>
+                    <th class="py-3 px-3 text-left">Parameter Details</th>
+
+
+
+
+                    <!-- <th class="py-3 px-3 text-center">Actions</th> -->
+                  </tr>
+                </thead>
+                <tbody class="text-gray-600 text-sm">
+                  <tr *ngFor="let productParameter of productParameterList; let i = index;"
+                    class="border-b border-gray-200 hover:bg-gray-100">
+                    <td class="py-3 px-3 text-left">{{i+1}}</td>
+                    <td class="py-3 px-3 text-left">{{productParameter.productId.productName}}</td>
+                    <td class="py-3 px-3 text-left">{{productParameter.productType}}</td>
+                    <td class="py-3 px-3 text-left">
+                      <button (click)="ParameterDetailsShow('product-details',productParameter)"
+                        class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Parameter Details</button>
+                    </td>
+
+                    <!-- <td class="py-3 px-3 text-left">
+                      <button data-modal-target="static-modal" data-modal-toggle="static-modal" class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" type="button">
+                         Toggle modal
+                          </button>
+                    </td> -->
+
+
+
+                    <!-- <td class="py-3 px-3 text-center">
+                      <div class="flex item-center justify-center">
+                        <button class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110"
+                          (click)="onClick2(productParameterLst)">
+                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                          </svg>
+                        </button>
+
+                      </div>
+                    </td> -->
+                  </tr>
+
+                </tbody>
+              </table>
+
+            
+            </div>
+
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+    <!-- /Main -->
+  </div>
+</div>
+
+
+
+<div id="product-details" class="relative z-10 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    
+    <div class="fixed inset-0 bg-gray-800 bg-opacity-75 transition-opacity"></div>
+
+    <div class="fixed inset-0 z-10 overflow-y-auto">
+        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+          
+            <div
+                class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
+                <div class="bg-white dark:bg-black px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                    <div class=" space-y-8">
+                        <button (click)="closeModal('product-details')" type="button"
+                            class="absolute top-4 right-4 rounded-lg p-1 text-center font-medium text-secondary-500 dark:text-zinc-500 transition-all hover:text-zinc-400 ">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                                class="h-6 w-6">
+                                <path
+                                    d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+                            </svg>
+                        </button>
+                        <article class="overflow-hidden rounded-lg shadow-lg">
+
+                            <div class=" max-w-96 sm:max-w-4xl container mx-auto px-4 py-8">
+                      <!-- User Table -->
+                      <div class="overflow-x-auto bg-white rounded-lg shadow">
+                        <table class="w-full table-auto">
+                          <thead>
+                            <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                              <th class="py-3 px-3 text-left">Sl.No</th>
+                              <th class="py-3 px-3 text-left">Name</th>
+                              <th class="py-3 px-3 text-left">Price</th>
+                              <th class="py-3 px-3 text-left">Range Value </th>
+                             
+                            </tr>
+                          </thead>
+                          <tbody class="text-gray-600 text-sm">
+                            <tr *ngFor="let prodParameter of prodParameterList; let i = index;"  class="border-b border-gray-200 hover:bg-gray-100">
+                              <td class="py-3 px-3 text-left">{{i+1}}</td>
+                              <td class="py-3 px-3 text-left">{{prodParameter.name}}</td>
+                              <td class="py-3 px-3 text-left">{{prodParameter.price}}</td>
+                              <td class="py-3 px-3 text-left">{{prodParameter.rangeValue}}</td>
+                           
+
+                             
+                            </tr>
+                         
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <!-- Static Pagination -->
+                      <!-- <div class="flex justify-between items-center mt-6">
+              <div>
+                  <span class="text-sm text-gray-700">
+                      Showing 1 to 5 of 5 entries
+                  </span>
+              </div>
+              <div class="flex space-x-2">
+                              <a href="https://abhirajk.vercel.app/" target="blank">
+      
+                  <button class="px-3 py-1 rounded-md bg-gray-200 text-gray-700 opacity-50">
+                      Previous
+                  </button>
+                    </a>
+                              <a href="https://abhirajk.vercel.app/" target="blank">
+      
+                  <button class="px-3 py-1 rounded-md bg-gray-200 text-gray-700 opacity-50">
+                      Next
+                  </button>
+                              </a>
+              </div>
+          </div> -->
+                    </div>
+
+                        </article>
+                    </div>
+                </div>
+              
+            </div>
+        </div>
+    </div>
+</div>

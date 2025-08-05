@@ -1,0 +1,1411 @@
+<div class="bg-slate-200 flex h-screen">
+  <app-left-aside></app-left-aside>
+  <!-- /Sidebar -->
+  <div class="flex h-full w-full flex-col">
+    <!-- Navbar -->
+    <app-admin-header></app-admin-header>
+    <!-- /Navbar -->
+    <!-- Main -->
+    <div class="h-full overflow-hidden md:pl-10">
+      <main id="dashboard-main" class="h-[calc(100vh-10rem)] overflow-auto px-4 py-10">
+        <div class=" max-w-96 sm:max-w-5xl container mx-auto px-4 py-8">
+          <!-- User Table -->
+          <div class="overflow-x-auto bg-white rounded-lg shadow">
+            <div class=" max-w-96 sm:max-w-5xl container mx-auto px-4 py-8">
+              <div class="text-3xl font-bold text-blue-700 text-center mb-4"> Purchase Listing</div>
+              <div class="w-12 h-1 bg-blue-600 mb-4 mx-auto"></div>
+              <!-- Search and Add User (Static) -->
+              <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <div class="w-full md:w-1/2 mb-4 md:mb-0">
+                  <form [formGroup]="purchaseDetailsFormOne"
+                    class="relative mx-auto flex w-full max-w-2xl items-center justify-between rounded-md border shadow-lg">
+                    <svg class="absolute left-2 block h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8" class=""></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" class=""></line>
+                    </svg>
+                    <input type="name" [(ngModel)]="searchText" name="search" formControlName="invoiceNo"
+                      class="h-10 w-full rounded-md py-4 pr-40 pl-12 outline-none focus:ring-2"
+                      placeholder="Enter Invoice No. :" />
+                    <button type="submit" (click)="invoiceSearch()"
+                      class="absolute right-0 mr-1 inline-flex h-10 items-center justify-center rounded-lg bg-blue-700 px-10 font-medium text-white focus:ring-4 hover:bg-blue-600">Search</button>
+                  </form>
+                  <!-- <input [(ngModel)]="userMessage" placeholder="Enter your message" /> -->
+                  <!-- <button (click)="sendMessage()">Send WhatsApp</button> -->
+                  <!-- <button (click)="sendToWhatsApp()">Send WhatsApp Message</button> -->
+                </div>
+                <form class="flex flex-col md:flex-row gap-3" [formGroup]="purchaseDetailsForm">
+                  <select formControlName="partyNameId" (change)="partySelect($event)"
+                    class="w-full h-10 border-2 border-blue-500 focus:outline-none focus:border-blue-500 text-black rounded px-2 md:px-3 py-0 md:py-1 tracking-wider">
+                    <option value="" disabled selected>Search Party Name :</option>
+
+                    <option *ngFor="let partydetails of partyDetailsList" [value]="partydetails.id"> {{
+                      partydetails.text }}</option>
+                  </select>
+                  <!-- <select id="pricingType" name="pricingType"
+                    class="w-full h-10 border-2 border-blue-500 focus:outline-none focus:border-blue-500 text-black rounded px-2 md:px-3 py-0 md:py-1 tracking-wider">
+                    <option value="All" selected="">Party Name</option>
+                    <option value="Freemium">Freemium</option>
+                    <option value="Free">Free</option>
+                    <option value="Paid">Paid</option>
+                  </select> -->
+                </form>
+              </div>
+              <!-- User Table -->
+              <div class="overflow-x-auto bg-white rounded-lg shadow">
+                <table class="w-full table-auto">
+                  <thead>
+                    <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                      <th class="py-3 px-3 text-left">Sl.No</th>
+                      <th class="py-3 px-3 text-left">Invoice No</th>
+                      <th class="py-3 px-3 text-left">Product Name</th>
+                      <th class="py-3 px-3 text-left">Invoice Date </th>
+                      <th class="py-3 px-3 text-left">Net Weight</th>
+                      <th class="py-3 px-3 text-left">FFA Total</th>
+                      <th class="py-3 px-3 text-left">OIL Total</th>
+
+
+                      <th class="py-3 px-3 text-center">View</th>
+                      <th class="py-3 px-3 text-center">Delete</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-gray-600 text-sm">
+                    <tr *ngFor="let purchaseDetails of purchaseDetailsList| filter: searchText ; let i = index;"
+                      class="border-b border-gray-200 hover:bg-gray-100">
+                      <td class="py-3 px-3 text-left">{{i+1}}</td>
+                      <td class="py-3 px-3 text-left">{{purchaseDetails.invoiceNo}}</td>
+                      <td class="py-3 px-3 text-left">{{purchaseDetails.productId?.productName}}</td>
+                      <td class="py-3 px-3 text-left">{{purchaseDetails.date}}</td>
+                      <td class="py-3 px-3 text-left">{{purchaseDetails.netWeight| number:'1.2-2'}}</td>
+                      <td class="py-3 px-3 text-left">{{purchaseDetails.labReportId?.ffaResult}}</td>
+                      <td class="py-3 px-3 text-left">{{purchaseDetails.labReportId?.oilResult}}</td>
+
+                      <td class="py-3 px-3 text-center">
+                        <div class="flex item-center justify-center">
+                          <!-- <button (click)="remitanceReportDownload(purchaseDetails)"
+                            class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110">
+                            <svg class="mr-1 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                              stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                class=""></path>
+                            </svg>
+                          </button> -->
+                          <button (click)="remitanceReportView('product-details',purchaseDetails)"
+                            class="w-4 mr-2 transform hover:text-red-500 hover:scale-110">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                              stroke="currentColor" class="w-6 h-6">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                          </button>
+                        </div>
+                      </td>
+                      <td class="py-3 px-3 text-center">
+                        <div class="flex item-center justify-center">
+                          <button (click)="deleteInvoice(purchaseDetails)"
+                            class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110">
+                            <!-- <svg class="mr-1 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                              stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                class=""></path>
+                            </svg> -->
+                            <svg class="mr-1 h-6 w-6" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path class="fill-red-600"
+                                d="M4.00031 5.49999V4.69999H3.20031V5.49999H4.00031ZM16.0003 5.49999H16.8003V4.69999H16.0003V5.49999ZM17.5003 5.49999L17.5003 6.29999C17.9421 6.29999 18.3003 5.94183 18.3003 5.5C18.3003 5.05817 17.9421 4.7 17.5003 4.69999L17.5003 5.49999ZM9.30029 9.24997C9.30029 8.80814 8.94212 8.44997 8.50029 8.44997C8.05847 8.44997 7.70029 8.80814 7.70029 9.24997H9.30029ZM7.70029 13.75C7.70029 14.1918 8.05847 14.55 8.50029 14.55C8.94212 14.55 9.30029 14.1918 9.30029 13.75H7.70029ZM12.3004 9.24997C12.3004 8.80814 11.9422 8.44997 11.5004 8.44997C11.0585 8.44997 10.7004 8.80814 10.7004 9.24997H12.3004ZM10.7004 13.75C10.7004 14.1918 11.0585 14.55 11.5004 14.55C11.9422 14.55 12.3004 14.1918 12.3004 13.75H10.7004ZM4.00031 6.29999H16.0003V4.69999H4.00031V6.29999ZM15.2003 5.49999V12.5H16.8003V5.49999H15.2003ZM11.0003 16.7H9.00031V18.3H11.0003V16.7ZM4.80031 12.5V5.49999H3.20031V12.5H4.80031ZM9.00031 16.7C7.79918 16.7 6.97882 16.6983 6.36373 16.6156C5.77165 16.536 5.49093 16.3948 5.29823 16.2021L4.16686 17.3334C4.70639 17.873 5.38104 18.0979 6.15053 18.2013C6.89702 18.3017 7.84442 18.3 9.00031 18.3V16.7ZM3.20031 12.5C3.20031 13.6559 3.19861 14.6033 3.29897 15.3498C3.40243 16.1193 3.62733 16.7939 4.16686 17.3334L5.29823 16.2021C5.10553 16.0094 4.96431 15.7286 4.88471 15.1366C4.80201 14.5215 4.80031 13.7011 4.80031 12.5H3.20031ZM15.2003 12.5C15.2003 13.7011 15.1986 14.5215 15.1159 15.1366C15.0363 15.7286 14.8951 16.0094 14.7024 16.2021L15.8338 17.3334C16.3733 16.7939 16.5982 16.1193 16.7016 15.3498C16.802 14.6033 16.8003 13.6559 16.8003 12.5H15.2003ZM11.0003 18.3C12.1562 18.3 13.1036 18.3017 13.8501 18.2013C14.6196 18.0979 15.2942 17.873 15.8338 17.3334L14.7024 16.2021C14.5097 16.3948 14.229 16.536 13.6369 16.6156C13.0218 16.6983 12.2014 16.7 11.0003 16.7V18.3ZM2.50031 4.69999C2.22572 4.7 2.04405 4.7 1.94475 4.7C1.89511 4.7 1.86604 4.7 1.85624 4.7C1.85471 4.7 1.85206 4.7 1.851 4.7C1.05253 5.50059 1.85233 6.3 1.85256 6.3C1.85273 6.3 1.85297 6.3 1.85327 6.3C1.85385 6.3 1.85472 6.3 1.85587 6.3C1.86047 6.3 1.86972 6.3 1.88345 6.3C1.99328 6.3 2.39045 6.3 2.9906 6.3C4.19091 6.3 6.2032 6.3 8.35279 6.3C10.5024 6.3 12.7893 6.3 14.5387 6.3C15.4135 6.3 16.1539 6.3 16.6756 6.3C16.9364 6.3 17.1426 6.29999 17.2836 6.29999C17.3541 6.29999 17.4083 6.29999 17.4448 6.29999C17.4631 6.29999 17.477 6.29999 17.4863 6.29999C17.4909 6.29999 17.4944 6.29999 17.4968 6.29999C17.498 6.29999 17.4988 6.29999 17.4994 6.29999C17.4997 6.29999 17.4999 6.29999 17.5001 6.29999C17.5002 6.29999 17.5003 6.29999 17.5003 5.49999C17.5003 4.69999 17.5002 4.69999 17.5001 4.69999C17.4999 4.69999 17.4997 4.69999 17.4994 4.69999C17.4988 4.69999 17.498 4.69999 17.4968 4.69999C17.4944 4.69999 17.4909 4.69999 17.4863 4.69999C17.477 4.69999 17.4631 4.69999 17.4448 4.69999C17.4083 4.69999 17.3541 4.69999 17.2836 4.69999C17.1426 4.7 16.9364 4.7 16.6756 4.7C16.1539 4.7 15.4135 4.7 14.5387 4.7C12.7893 4.7 10.5024 4.7 8.35279 4.7C6.2032 4.7 4.19091 4.7 2.9906 4.7C2.39044 4.7 1.99329 4.7 1.88347 4.7C1.86974 4.7 1.86051 4.7 1.85594 4.7C1.8548 4.7 1.85396 4.7 1.85342 4.7C1.85315 4.7 1.85298 4.7 1.85288 4.7C1.85284 4.7 2.65253 5.49941 1.85408 6.3C1.85314 6.3 1.85296 6.3 1.85632 6.3C1.86608 6.3 1.89511 6.3 1.94477 6.3C2.04406 6.3 2.22573 6.3 2.50031 6.29999L2.50031 4.69999ZM7.05028 5.49994V4.16661H5.45028V5.49994H7.05028ZM7.91695 3.29994H12.0836V1.69994H7.91695V3.29994ZM12.9503 4.16661V5.49994H14.5503V4.16661H12.9503ZM12.0836 3.29994C12.5623 3.29994 12.9503 3.68796 12.9503 4.16661H14.5503C14.5503 2.8043 13.4459 1.69994 12.0836 1.69994V3.29994ZM7.05028 4.16661C7.05028 3.68796 7.4383 3.29994 7.91695 3.29994V1.69994C6.55465 1.69994 5.45028 2.8043 5.45028 4.16661H7.05028ZM2.50031 6.29999C4.70481 6.29998 6.40335 6.29998 8.1253 6.29997C9.84725 6.29996 11.5458 6.29995 13.7503 6.29994L13.7503 4.69994C11.5458 4.69995 9.84724 4.69996 8.12529 4.69997C6.40335 4.69998 4.7048 4.69998 2.50031 4.69999L2.50031 6.29999ZM13.7503 6.29994L17.5003 6.29999L17.5003 4.69999L13.7503 4.69994L13.7503 6.29994ZM7.70029 9.24997V13.75H9.30029V9.24997H7.70029ZM10.7004 9.24997V13.75H12.3004V9.24997H10.7004Z"
+                                fill="#F87171"></path>
+                            </svg>
+                          </button>
+
+                        </div>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+
+                <!-- Main modal -->
+                <!-- Main modal -->
+                <div id="product-details" class="relative z-10 hidden" aria-labelledby="modal-title" role="dialog"
+                  aria-modal="true"
+                  class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                  <div class="relative p-4 w-full max-w-8xl max-h-full">
+                    <!-- Modal content -->
+                    <div class="relative bg-white rounded-lg shadow-sm dark:bg-gray-700">
+                      <!-- Modal header -->
+                      <div
+                        class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 border-gray-200">
+                        <div class="text-xl font-semibold bg-blue-700 text-white px-4 py-2 rounded-lg dark:text-white">
+                          <button (click)="printSpecific('print-details')">Download</button>
+                        </div>
+                        <button (click)="closeModal('product-details')" type="button"
+                          class="absolute top-4 right-4 rounded-lg p-1 text-center font-medium text-secondary-500 dark:text-zinc-500 transition-all hover:text-zinc-400 ">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                            class="h-6 w-6">
+                            <path
+                              d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+                          </svg>
+                        </button>
+                      </div>
+                      <section class="mx-auto max-w-7xl mt-6">
+                        <!-- <span class="lgg">Demo Logo</span> -->
+                        <div>
+                          <div
+                            class="flex flex-col items-center justify-center space-y-4 space-x-0   sm:flex-row sm:space-y-0 sm:space-x-32 mt-10 ">
+                            <img class="w-36 h-24  " [src]="imgUrl+'/'+organizationDetails?.uploadImages" alt="logo" />
+
+                            <div class="text-sm sm:text-[22px] leading-7 font-bold text-left ">
+                              <span class="text-lg sm:text-5xl"> {{organizationDetails?.organisationName}}</span><br />
+                              {{organizationDetails?.address}}
+                              Mob No : {{organizationDetails?.mobileNumber}} <br />Email Id
+                              :{{organizationDetails?.email}} <br />
+                              GST NO :{{organizationDetails?.gstNumber}}
+                            </div>
+
+                          </div>
+                        </div>
+
+                        <div class="font-bold text-xl mt-12 text-center ml-[2rem] "> <u>FINAL REMITANCE STATEMENT</u>
+                        </div>
+
+                        <div
+                          class="flex justify-between text-lg font-bold mx-auto max-w-[1268px] mt-12 border-b border-t px-0 py-2 ">
+                          <div>REPORT TYPE: <span class=" ml-0 md:ml-4">M1</span> </div>
+                          <div>REPORT DATE: <span class=" ml-0 md:ml-4">{{purchaseDetailsReport?.createdAt|date}}</span>
+                          </div>
+                          <div>SERIAL NO: <span class=" ml-0 md:ml-4">{{purchaseDetailsReport?.serialNo}}</span></div>
+                        </div>
+
+                        <section class="mx-auto max-w-[1268px]">
+                          <div
+                            class="mt-10 flex flex-col items-start justify-center  space-y-4 py-8 px-4 sm:flex-row sm:space-y-0   md:justify-between lg:px-0">
+                            <div class="w-full md:w-3/5 ">
+                              <div class="inline-flex space-x-2 md:space-x-9">
+                                <span class="text-sm md:text-lg ">Party Name </span>
+                                <span class="text-sm md:text-lg font-bold ">:
+                                  {{purchaseDetailsReport?.partyNameId?.name}}</span>
+                              </div><br>
+                              <div class="inline-flex space-x-2 md:space-x-16">
+                                <span class="text-sm md:text-lg ">Address </span>
+                                <span class="text-sm md:text-lg  ">: {{purchaseDetailsReport?.partyNameId?.addressOne}}
+                                </span>
+
+                                <!-- <span class="text-sm md:text-lg  ">: {{purchaseDetailsReport?.partyNameId?.addressOne}}
+                                  <br /> {{purchaseDetailsReport?.partyNameId?.addressTwo}}</span> -->
+                              </div><br>`
+                              <div class="inline-flex space-x-2 md:space-x-5">
+                                <span class="text-sm md:text-lg gst ">GST Number</span>
+                                <span class="text-sm md:text-lg font-bold ">:
+                                  {{purchaseDetailsReport?.partyNameId?.gstNo}}</span>
+                              </div>
+                              <!-- <br/>
+              <div class="inline-flex space-x-2 md:space-x-7">
+                  <span class="text-sm md:text-lg ">GSTIN/UIN </span>
+            <span class="text-sm md:text-lg font-bold ">: 21AMJPP6577A1Z4 </span>
+              </div>
+              <br/>
+          
+              <div class="inline-flex space-x-2 md:space-x-3">
+                  <span class="text-sm md:text-lg ">Broker Name </span>
+            <span class="text-sm md:text-lg font-bold ">:  </span>
+              </div> -->
+
+
+                            </div>
+                            <div class="w-full md:w-2/5 ml-0 md:ml-[32rem] ">
+                              <div class="inline-flex space-x-2 md:space-x-16">
+                                <span class="text-sm md:text-lg ">Invoice No. </span>
+                                <span class="text-sm md:text-lg font-bold ">:
+                                  {{purchaseDetailsReport?.invoiceNo}}</span>
+                              </div>
+                              <div class="inline-flex space-x-2 md:space-x-14">
+                                <span class="text-sm md:text-lg ">Invoice Date </span>
+                                <span class="text-sm md:text-lg font-bold ">: {{purchaseDetailsReport?.date}}</span>
+                              </div>
+                              <div class="inline-flex space-x-2 md:space-x-14">
+                                <span class="text-sm md:text-lg ">Vechicle No. </span>
+                                <span class="text-sm md:text-lg font-bold ">:
+                                  {{purchaseDetailsReport?.vechileNo}}</span>
+                              </div>
+                              <!-- <div class="inline-flex space-x-2 md:space-x-24 ">
+                  <span class="text-sm md:text-lg ">Vechicle No. </span>
+            <span class="text-sm md:text-lg font-bold ">:  OD15C5181</span>
+              </div> -->
+
+                            </div>
+                          </div>
+                        </section>
+
+                        <div
+                          class="flex justify-between flex-col items-center font-bold mx-auto max-w-[1268px] mt-12 sm:flex-row border-b border-t  ">
+                          <div class="inline-flex space-x-2 justify-center md:space-x-2">
+                            <span class="text-sm md:text-lg ">Product Name </span>
+                            <span class="text-sm md:text-lg font-bold ">:
+                              {{purchaseDetailsReport?.productId?.productName}}</span>
+                          </div>
+                          <div class="inline-flex space-x-2  justify-center md:space-x-2">
+                            <span class="text-sm md:text-lg ">HSN CODE </span>
+                            <span class="text-sm md:text-lg font-bold ">: 2302</span>
+                          </div>
+                          <div class="flex flex-col  space-x-2 items-center justify-center md:space-x-7">
+
+
+                            <div class="text-sm md:text-lg  ">Contracted Rate <span
+                                class="text-sm md:text-lg ml-0 md:ml-4">:
+                                ₹ {{purchaseDetailsReport?.contractedRate}}.00</span> </div>
+                            <div class="text-sm md:text-lg ">Account Rate <span
+                                class="text-sm md:text-lg ml-0 md:ml-3">:
+                                ₹ {{accountRate}}</span> </div>
+                          </div>
+                        </div>
+
+
+
+
+                        <div class="flex  flex-col mx-auto md:max-w-[1268px] mt-12 sm:flex-row">
+                          <div class="w-full mb-[175px] md:w-1/2 bg-blue-700 h-12 mb:mb-0">
+                            <div class="font-bold text-center text-xl mb-4 text-white  px-5 py-3">QUANTITY PARTICULARS
+                            </div>
+
+                            <div class="inline-flex px-8 space-x-2 md:space-x-32">
+                              <span class="text-sm md:text-lg ">Gross Weight </span>
+                              <span class="text-sm md:text-lg font-bold ">: {{purchaseDetailsReport?.grossWeight}}
+                                MT</span>
+                            </div><br>
+                            <div class="inline-flex px-8 space-x-2 md:space-x-6 mt-10">
+                              <span class="text-sm md:text-lg ">{{purchaseDetailsReport?.typeOfBags?.typeOfBags}} Bags
+                                {{purchaseDetailsReport?.noOfBags}} x {{purchaseDetailsReport?.typeOfBags?.bagWeight}}
+                              </span>
+                              <span class="text-sm md:text-lg font-bold ">: {{bagWeightValue}}
+                                MT</span>
+                            </div><br>
+                            <div class="inline-flex px-8 space-x-2 md:space-x-36 mt-10">
+                              <span class="text-sm md:text-lg ">Net Weight </span>
+                              <span class="text-sm md:text-lg font-bold ">: {{purchaseDetailsReport?.netWeight|
+                                number:'1.3-3'}}
+                                MT</span>
+                            </div>
+
+                          </div>
+                          <div class="w-full  md:w-1/2  bg-blue-600 h-12">
+                            <div class="font-bold text-center text-xl text-white  px-5 py-3"> LABORATORY ANALYSIS </div>
+
+                            <div class="overflow-hidden ">
+                              <table class=" min-w-full rounded-xl">
+                                <thead>
+                                  <tr class="bg-gray-50">
+                                    <th scope="col"
+                                      class="p-5 text-center text-lg leading-6 font-semibold text-gray-900 capitalize rounded-t-xl">
+                                    </th>
+                                    <th scope="col"
+                                      class="p-5 text-left text-lg leading-6 font-semibold text-gray-900 capitalize">
+                                      Standards </th>
+                                    <th scope="col"
+                                      class="p-5 text-left text-lg leading-6 font-semibold text-gray-900 capitalize">
+                                      Result </th>
+                                    <th scope="col"
+                                      class="p-5 text-left text-lg leading-6 font-semibold text-gray-900 capitalize">
+                                      Account </th>
+                                    <th scope="col"
+                                      class="p-5 text-right text-lg leading-6 font-semibold text-gray-900 capitalize rounded-t-xl">
+                                      Difference </th>
+                                  </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-300 ">
+                                  <tr class="bg-white transition-all duration-500 hover:bg-gray-50">
+                                    <td
+                                      class="p-5 text-center whitespace-nowrap text-lg leading-6 font-medium text-gray-900 ">
+                                      FFA
+                                    </td>
+                                    <td
+                                      class="p-5 text-left whitespace-nowrap text-lg leading-6 font-medium text-gray-900 relative left-2">
+                                      {{purchaseDetailsReport?.labReportId?.ffaStandard | number:'1.2-2' }}
+                                    </td>
+                                    <td
+                                      class="p-5 text-left whitespace-nowrap text-lg leading-6 font-medium text-gray-900 relative left-2">
+                                      {{purchaseDetailsReport?.labReportId?.ffaResult | number:'1.2-2' }}
+                                    </td>
+                                    <td
+                                      class="p-5 text-left whitespace-nowrap text-lg leading-6 font-medium text-gray-900 relative left-2">
+                                      {{purchaseDetailsReport?.labReportId?.ffaAccount | number:'1.2-2' }}
+                                    </td>
+                                    <td
+                                      class="p-5 text-right whitespace-nowrap text-lg leading-6 font-medium text-gray-900">
+                                      {{purchaseDetailsReport?.labReportId?.ffaDifference | number:'1.2-2' }}
+                                    </td>
+
+                                  </tr>
+                                  <tr class="bg-white transition-all duration-500 hover:bg-gray-50">
+                                    <td
+                                      class="p-5 text-center whitespace-nowrap text-lg leading-6 font-medium text-gray-900 ">
+                                      OIL
+                                    </td>
+                                    <td
+                                      class="p-5 text-left whitespace-nowrap text-lg leading-6 font-medium text-gray-900 relative left-[9px]">
+                                      {{purchaseDetailsReport?.labReportId?.oilStandard | number:'1.2-2' }}
+                                    </td>
+                                    <td
+                                      class="p-5 text-left whitespace-nowrap text-lg leading-6 font-medium text-gray-900 relative left-[9px]">
+                                      {{purchaseDetailsReport?.labReportId?.oilResult | number:'1.2-2' }}
+                                    </td>
+                                    <td
+                                      class="p-5 text-left whitespace-nowrap text-lg leading-6 font-medium text-gray-900 relative left-[9px]">
+                                      {{purchaseDetailsReport?.labReportId?.oilAccount | number:'1.2-2' }}
+                                    </td>
+                                    <td
+                                      class="p-5 text-right whitespace-nowrap text-lg leading-6 font-medium text-gray-900">
+                                      {{purchaseDetailsReport?.labReportId?.oilDifference | number:'1.2-2' }}
+                                    </td>
+
+                                  </tr>
+
+                                </tbody>
+                              </table>
+                            </div>
+
+                          </div>
+                        </div>
+
+
+                        <div class="flex  justify-center items-center   mt-48 md:mt-36 ">
+                          <div class="-m-1.5 overflow-x-auto ">
+                            <div class="p-1.5 min-w-[1268px]  inline-block align-middle">
+                              <div
+                                class="border rounded-lg divide-y divide-gray-200 dark:border-gray-700 dark:divide-gray-700">
+                                <!-- <div class="py-3 px-4">
+                <div class="relative max-w-xs">
+                  <label class="sr-only">Search</label>
+                  <input type="text" name="hs-table-with-pagination-search" id="hs-table-with-pagination-search" class="py-2 px-3 ps-9 block w-full border-gray-200 shadow-sm rounded-lg text-sm focus:z-10 focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600" placeholder="Search for items">
+                  <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-3">
+                    <svg class="h-4 w-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  </div>
+                </div>
+              </div> -->
+                                <div class="overflow-hidden">
+                                  <table class="w-full table-fixed divide-y divide-gray-200 dark:divide-gray-700">
+                                    <thead class="bg-blue-800 dark:bg-gray-700">
+                                      <tr>
+
+                                        <th
+                                          class="w-1/3 px-6 py-3 text-start text-lg text-white font-bold border-r border-white capitalize">
+                                          Description</th>
+                                        <th
+                                          class="w-1/4 px-6 py-3 text-center text-lg text-white text-right font-bold border-r border-white capitalize">
+                                          Additions(Rs)</th>
+                                        <th
+                                          class="w-1/4 px-6 py-3 text-center text-lg text-white text-right font-bold border-r border-white capitalize">
+                                          Deductions(Rs)</th>
+                                        <th class="w-1/4 px-6 py-3 text-end text-lg text-white font-bold  uppercase">
+                                        </th>
+                                      </tr>
+                                    </thead>
+                                    <tbody class="">
+                                      <tr>
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800  dark:text-gray-200">
+                                          Net Rate :</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-bold dark:text-gray-200 text-right">
+                                          ₹ {{netRate}}</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border  whitespace-nowrap text-end text-lg font-medium">
+
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          Material Amount(Before Premium/Rebate) :</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-bold text-right">
+                                          ₹ {{materialAmount}}
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          Rebate for FFA :</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-bold dark:text-gray-200 text-right">
+                                          ₹ {{rebateForFFA}}</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-medium">
+
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          Rebate for Oil:</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-bold dark:text-gray-200 text-right">
+                                          ₹ {{rebateForOil}}</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-medium">
+
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          Premium for Oil:</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-bold dark:text-gray-200 text-right">
+                                          ₹ {{premiumForOil}}</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-medium">
+
+                                        </td>
+                                      </tr>
+
+
+                                      <tr>
+                                        <!--Gross amount= Net  Bill Amount-->
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          Net Bill Amount:</td>
+                                        <td
+                                          class="px-6 py-4 whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4    whitespace-nowrap text-end text-lg font-bold border-t text-right    ">
+                                          ₹ {{netBillAmount}}
+
+                                        </td>
+                                      </tr>
+
+                                      <!-- <tr>
+
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td class="px-6 py-4  whitespace-nowrap text-end text-lg font-medium">
+
+                                        </td>
+                                      </tr> -->
+
+
+                                      <tr *ngIf="igstValue==0">
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          SGST Amount (2.5%):</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-bold text-right">
+                                          ₹ {{sgstAmount}}
+                                        </td>
+                                      </tr>
+
+
+                                      <tr *ngIf="igstValue==0">
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          CGST Amount (2.5%):</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-bold border-b text-right ">
+                                          ₹ {{cgstAmount}}
+                                        </td>
+                                      </tr>
+                                      <tr *ngIf="igstValue==1">
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          IGST Amount (5%):</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-bold border-b text-right ">
+                                          ₹ {{igstAmount}}
+                                        </td>
+                                      </tr>
+
+
+
+
+
+                                      <tr>
+
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          Gross Billed Amount:</td>
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td class="px-6 py-4  whitespace-nowrap text-end text-lg font-bold text-right">
+                                          ₹ {{grossBilledAmount}}
+                                        </td>
+                                      </tr>
+
+
+
+
+                                      <tr>
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          Invoice Amount:</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-bold border-b text-right ">
+                                          ₹ {{purchaseDetailsReport?.invoiceAmount}}
+                                        </td>
+                                      </tr>
+
+
+                                      <tr *ngIf="tdsFlag==1">
+
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg font-medium text-gray-800 dark:text-gray-200">
+                                          TDS Amount:</td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-lg text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 border-r-2 border whitespace-nowrap text-end text-lg font-bold border-b text-right ">
+                                          ₹ {{tdsAmount}}
+                                        </td>
+                                      </tr>
+
+                                      <!-- <tr>
+
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-sm font-medium text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td class="px-6 py-4  whitespace-nowrap text-end text-sm font-medium">
+
+                                        </td>
+                                      </tr> -->
+
+                                      <tr class="border-b">
+
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-sm font-medium text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4  whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td class="px-6 py-4  whitespace-nowrap text-lg font-bold  dark:text-gray-200">
+                                          Net Payble Amount:</td>
+                                        <td class="px-6 py-4  whitespace-nowrap text-end text-lg font-bold text-right">
+                                          ₹ {{payableAmount}}
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+
+                                        <td
+                                          class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td
+                                          class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
+
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+
+                                        <td class="px-6 py-4 whitespace-nowrap text-lg font-bold  dark:text-gray-200">
+                                          Rupees (In words):</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-lg  font-bold dark:text-gray-200">
+                                          {{amountInWords}}</td>
+                                        <td
+                                          class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
+
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+
+
+
+                                <div class="border-2 border-black mt-6">
+
+
+                                  <div
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class=" text-base  md:text-md">Material Amount</div>
+                                    <div class=" text-base  md:text-md">₹ {{netBillAmount}}</div>
+                                  </div>
+
+                                  <div
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class=" text-base  md:text-md">Hold Tax Amount</div>
+                                    <div class=" text-base  md:text-md">₹ {{holdTaxAmount}}</div>
+                                  </div>
+
+
+
+                                </div>
+
+                                <!-- <div class="w-full mb-[64px] md:w-full bg-gray-500 h-12 mb:mb-0">
+                                  <div class="font-bold text-center text-xl mb-4  px-5 py-3">{{noteType}}</div>
+
+                                </div> -->
+                                <div *ngIf="purchaseDetailsReport?.invoiceAmount>0" class="border-2 border-black mt-6">
+                                  <div class="font-medium text-lg mt-12 text-center "> <u>{{noteType}}</u></div>
+                                  <div
+                                    class="flex w-full items-center justify-between border-b border-gray-300   px-0 py-0 md:px-6 md:py-2">
+                                    <div class="font-bold text-base  md:text-lg">S.No. : DR/B/5961</div>
+                                    <div class="font-bold">Party Name: {{purchaseDetailsReport?.partyNameId?.name}}
+                                    </div>
+                                  </div>
+                                  <div
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class="font-bold text-base  md:text-xl">Particulars</div>
+                                    <div class="font-bold text-base  md:text-xl">Amount</div>
+                                  </div>
+                                  <div
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class=" text-base  md:text-md">Rate differenece against bill amout</div>
+                                    <div class=" text-base  md:text-md">₹ {{rateDifferenceAmount}}</div>
+                                  </div>
+                                  <div *ngIf="igstValue==0"
+                                    class="flex w-full items-center justify-between px-0 py-0 md:px-6 md:py-2">
+                                    <div class=" text-base  md:text-md">Input CGST @ 2.5%</div>
+                                    <div class=" text-base  md:text-md">₹ {{cgstDibitCreditAmount}}</div>
+                                  </div>
+
+                                  <div *ngIf="igstValue==0"
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class=" text-base  md:text-md">Input SGST @ 2.5%</div>
+                                    <div class=" text-base  md:text-md">₹ {{sgstDibitCreditAmount}}</div>
+                                  </div>
+                                  <div *ngIf="igstValue==1"
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class=" text-base  md:text-md">Input IGST @ 5%</div>
+                                    <div class=" text-base  md:text-md">₹ {{igstDibitCreditAmount}}</div>
+                                  </div>
+                                  <div
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class="text-base  md:text-xl">Totals</div>
+                                    <div class="text-base  md:text-xl">₹ {{totalDeitCreditAmount}}</div>
+                                  </div>
+                                  <div
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class="text-base  md:text-xl">Round-Off</div>
+                                    <div class="text-base  md:text-xl">₹
+                                      {{(Math.round(totalDeitCreditAmount)-totalDeitCreditAmount)| number:'1.2-2'}}
+                                    </div>
+                                  </div>
+                                  <div
+                                    class="flex w-full items-center justify-between border-b border-gray-300 px-0 py-0 md:px-6 md:py-2">
+                                    <div class="font-bold text-base  md:text-xl">Final Amount</div>
+                                    <div class="font-bold text-base  md:text-xl">₹ {{Math.round(totalDeitCreditAmount)}}
+                                    </div>
+                                  </div>
+                                  <div class="flex w-full justify-start px-0 py-0 md:px-6 md:py-2">
+                                    <div class="font-bold text-base  md:text-xl">Amount In Words : Indian
+                                      {{amountDeitCreditInWords}}</div>
+                                  </div>
+                                </div>
+                                <div class="font-bold text-lg mt-36 p-4">
+                                  Second test report if any should reach us within 10 days of our result.<br />
+                                  Declaration -Subject to Cuttack Jurisdiction only.</div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="flex justify-between   font-bold mx-auto max-w-[1268px] mt-20 mb-24">
+                          <span class="font-bold text-base  md:text-lg ml-0 sm:ml-8">Prepared by</span>
+                          <span class="font-bold text-base  md:text-lg">Checked by</span>
+                          <span class="font-bold text-base  md:text-lg">For Manmath Pattanaik & Co.<br />
+                            Authorised Signatory</span>
+                        </div>
+
+
+                      </section>
+
+
+
+
+                    </div>
+                  </div>
+                </div>
+
+                <!--print option start-->
+
+              </div>
+            </div>
+
+
+          </div>
+
+
+        </div>
+
+      </main>
+    </div>
+    <!-- /Main -->
+  </div>
+</div>
+
+<!-- grid -->
+
+
+
+<div id="print-details" #printSection class="relative z-10 hidden" aria-labelledby="modal-title" role="dialog"
+  aria-modal="true"
+  class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+
+  <section class="mx-auto max-w-7xl mt-6">
+    <div>
+
+
+      <div>
+        <img style="text-align: left;padding-left: 201px;position: relative;top: 45px;"
+          src="../../../assets/new-logo.png" alt="logo" width="90" height="90" />
+      </div>
+
+      <div>
+        <div>
+          <strong
+            style="font-size: 32px;position: relative;top:-50px;padding-left: 218px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;
+            {{organizationDetails?.organisationName}}</strong>
+          <div
+            class="flex flex-col items-start justify-start space-y-4 space-x-0   sm:flex-row sm:space-y-0 sm:space-x-32 mt-10 "
+            style="padding-left: 94px;">
+            <div class="text-[12px] leading-7 font-bold text-center "><span
+                style="font-size: 18px;text-align: left;padding-left: 138px;position: relative;top:-50px;">&nbsp; &nbsp;
+                &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp;
+                &nbsp;&nbsp;&nbsp; {{organizationDetails?.address}}&nbsp; Mob No :
+                {{organizationDetails?.mobileNumber}}</span></div>
+            <div class="text-[22px] leading-7 font-bold text-center "><span
+                style="font-size: 18px;text-align: left;padding-left: 138px;position: relative;top:-50px;">&nbsp; &nbsp;
+                &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp;
+                &nbsp;&nbsp;&nbsp; Email Id :{{organizationDetails?.email}} <br /></span><span
+                style="font-size: 18px;text-align: left;padding-left: 138px;position: relative;top:-50px;">&nbsp; &nbsp;
+                &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp;
+                &nbsp;&nbsp;&nbsp; GST NO
+                :{{organizationDetails?.gstNumber}}</span></div>
+
+            <div class="text-[22px] leading-7 font-bold text-center "
+              style="text-align: center;position: relative;top:-36px;font-size: 20px;"><strong><u>FINAL
+                  REMITANCE STATEMENT</u></strong></div>
+            <div>&nbsp;</div>
+          </div>
+        </div>
+        <div style="display: flex;justify-content: space-around;gap: 250px; position: relative; top: -20px;"
+          width="100%">
+
+          <div><strong>REPORT TYPE</strong>: M1</div>
+          <div><strong>REPORT DATE</strong>: {{purchaseDetailsReport?.createdAt|date}}</div>
+          <div><strong>SERIAL NO</strong>: {{purchaseDetailsReport?.serialNo}}</div>
+
+        </div>
+        <!-- <div class="flex justify-between font-bold mx-auto max-w-[1468px] mt-12 border-b border-t px-5 py-2 " style="position: relative;top: -36px;">
+          <div style="text-align: center;"><strong>REPORT TYPE</strong>: <span class=" ml-0 md:ml-4">M1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            </span><strong style="position: relative;right: 235px;">REPORT DATE</strong>: <span class=" ml-0 md:ml-4" style="position: relative;right: 235px;">{{purchaseDetailsReport?.createdAt|date}}&nbsp;
+              &nbsp;</span><strong>SERIAL NO</strong>:<span class=" ml-0 md:ml-4">{{purchaseDetailsReport?.serialNo}}</span></div>
+        </div> -->
+        <section class="mx-auto max-w-[1468px]">
+          <div
+            class="mt-10 flex flex-col items-start justify-center  space-y-4 py-8 px-4 sm:flex-row sm:space-y-0   md:justify-between lg:px-0">
+            <div class="w-full md:w-2/5 ml-0 md:ml-[11rem] ">
+              <div class="inline-flex space-x-2 md:space-x-14">
+                <table
+                  style="width: 1168px; height: 131px; margin-left: auto; margin-right: auto; position: relative; top-115px;">
+                  <tbody>
+                    <tr style="height: 115px; display: flex; gap: 20px; ">
+                      <td style="border: 1px dashed; width: 60%;padding: 7px;">
+
+                        <div class="inline-flex space-x-2 md:space-x-7" style="text-align: left;">&nbsp;</div>
+                        <div class="inline-flex space-x-2 md:space-x-7"
+                          style="text-align: left; position: relative;top: -18px;"><span
+                            class="text-sm md:text-lg ">Party Name&nbsp; &nbsp;</span><span
+                            class="text-sm md:text-lg font-bold ">:<strong>
+                              {{purchaseDetailsReport?.partyNameId?.name}}</strong></span></div>
+                        <div class="inline-flex space-x-2 md:space-x-16" style="text-align: left;"><span
+                            class="text-sm md:text-lg ">Address&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</span><span
+                            class="text-sm md:text-lg  ">&nbsp;: {{purchaseDetailsReport?.partyNameId?.addressOne}},
+                          </span>
+                        </div>
+                        <div class="inline-flex space-x-2 md:space-x-14" style="text-align: left;"><span
+                            class="text-sm md:text-lg  ">
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                        </div>
+                        <div class="inline-flex space-x-2 md:space-x-6"
+                          style="text-align: left;position: relative;top: 4px;"><span class="text-sm md:text-lg ">GST
+                            Number </span> <span class="text-sm md:text-lg font-bold ">:
+                            {{purchaseDetailsReport?.partyNameId?.gstNo}}</span></div>
+                      </td>
+                      <td style="border: 1px dashed; width: 24.5%;padding: 7px;">
+                        <div class="inline-flex space-x-2 md:space-x-16"
+                          style="text-align: justify; position: relative;top: -2px;"><span
+                            class="text-sm md:text-lg ">Invoice No.&nbsp; &nbsp;</span><span
+                            class="text-sm md:text-lg font-bold ">: {{purchaseDetailsReport?.invoiceNo}}</span></div>
+                        <div class="inline-flex space-x-2 md:space-x-14"
+                          style="text-align: justify;position: relative;top: 16px;"><span
+                            class="text-sm md:text-lg ">Invoice Date </span> <span
+                            class="text-sm md:text-lg font-bold ">: {{purchaseDetailsReport?.date}}</span></div>
+                        <div class="inline-flex space-x-2 md:space-x-14"
+                          style="text-align: justify; position: relative;top: 40px;"><span
+                            class="text-sm md:text-lg ">Vechicle No.&nbsp;</span><span
+                            class="text-sm md:text-lg font-bold ">: {{purchaseDetailsReport?.vechileNo}}</span></div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div
+          class="flex justify-between flex-col  font-bold mx-auto max-w-[1268px] mt-12 sm:flex-row border-b border-t  ">
+          <div class="inline-flex space-x-2 justify-center md:space-x-2">
+            <table style="width: 1468px; margin-left: auto; margin-right: auto;">
+              <tbody>
+                <tr>
+                  <td
+                    style="width: 550px; height: 10px; text-align: left;font-size: 14px;font-weight:600;position: relative;left:7px;">
+                    <span class="text-sm md:text-lg ">Product Name </span> <span class="text-sm md:text-lg font-bold ">:
+                      {{purchaseDetailsReport?.productId?.productName}}</span>
+                  </td>
+
+                  <td
+                    style="width: 500px;  text-align: left;font-size: 14px;font-weight:600;position: relative;right:2px;">
+                    <span
+                      class="text-sm md:text-lg ">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contracted
+                      Rate<span class="text-sm md:text-lg ml-0 md:ml-4">:
+                        ₹{{purchaseDetailsReport?.contractedRate}}.00</span></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    style="width: 550px; height: 10px; text-align: left;font-size: 14px;font-weight:600;position: relative;left:7px;">
+                    <span class="text-sm md:text-lg ">HSN
+                      CODE&nbsp; &nbsp; &nbsp;&nbsp;<span class="text-sm md:text-lg font-bold ">&nbsp;:
+                        2302&nbsp;</span></span>
+                  </td>
+
+                  <td
+                    style="width: 500px;  text-align: left;font-size: 14px;font-weight:600;position: relative;right:2px;">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Account
+                    Rate&nbsp; &nbsp; <span class="text-sm md:text-lg ml-0 md:ml-3">&nbsp;: ₹{{accountRate}}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="text-sm md:text-lg  " style="text-align: center;">&nbsp;</div>
+
+          </div>
+        </div>
+        <div class="flex  flex-col mx-auto md:max-w-[1468px] mt-12 sm:flex-row"
+          style="display: flex;gap: 40px; justify-content: center;">
+          <div style="border: 1px dashed; padding: 5px 10px 5px 10px; width: 50%;">
+            <div style="text-align: center;"><span style="text-decoration: underline;font-size:24px;"><strong>QUANTITY
+                  PARTICULARS</strong></span></div>
+            <div>&nbsp;</div>
+            <div style="display: flex;justify-content: space-between;">
+              <div style="font-size: 20px;">Gross Weight <span
+                  style="text-align: center;position: relative;left: 210px;"> : </span> </div>
+              <div style="font-size: 20px;text-align: justify;"> {{purchaseDetailsReport?.grossWeight}} MT</div>
+            </div>
+
+            <div style="display: flex;justify-content: space-between;">
+              <div style="font-size: 20px;">{{purchaseDetailsReport?.typeOfBags?.typeOfBags}}
+                {{purchaseDetailsReport?.noOfBags}} x {{purchaseDetailsReport?.typeOfBags?.bagWeight}} <span
+                  style="text-align: center;position: relative;left: 150px;"> : </span> </div>
+              <div style="font-size: 20px;text-align: justify;">{{bagWeightValue}} MT</div>
+            </div>
+
+            <div style="display: flex;justify-content: space-between;">
+              <div style="font-size: 20px;">Net Weight <span style="text-align: center;position: relative;left: 231px;">
+                  : </span> </div>
+              <div style="font-size: 20px;text-align: justify;"> {{purchaseDetailsReport?.netWeight}} MT</div>
+            </div>
+          </div>
+          <!-- <div  style="border: 1px dashed; padding: 5px 5px 5px 5px; width: 50%;" >
+            <div class="text-sm md:text-lg  " style="text-align: center;"><span
+                style="text-decoration: underline;font-size:24px;"><strong>QUANTITY PARTICULARS</strong></span></div>
+            <div class="font-bold text-center text-xl mb-4  px-5 py-3" style="text-align: center;">&nbsp;</div>
+            <div class="inline-flex space-x-2 md:space-x-32" style="text-align: center;font-size: 20px;"><span
+                class="text-sm md:text-lg ">&nbsp;&nbsp;Gross Weight </span> <span class="text-sm md:text-lg font-bold ">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :
+                {{purchaseDetailsReport?.grossWeight}} MT</span></div>
+            <div class="inline-flex space-x-2 md:space-x-5 mt-5" style="text-align: center;font-size: 20px;"><span
+                class="text-sm md:text-lg ">{{purchaseDetailsReport?.typeOfBags?.typeOfBags}}
+                {{purchaseDetailsReport?.noOfBags}} x {{purchaseDetailsReport?.typeOfBags?.bagWeight}} &nbsp;&nbsp;&nbsp;&nbsp;</span> <span
+                class="text-sm md:text-lg font-bold ">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: {{bagWeightValue}} MT</span></div>
+            <div class="inline-flex space-x-2 md:space-x-36 mt-10" style="text-align: center;font-size: 20px;"><span
+                class="text-sm md:text-lg ">&nbsp;&nbsp;&nbsp; Net Weight </span> <span class="text-sm md:text-lg font-bold ">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :
+                {{purchaseDetailsReport?.netWeight}} MT</span></div>
+            <div class="inline-flex space-x-2 md:space-x-36 mt-10" style="text-align: center;">&nbsp;&nbsp;</div>
+          </div> -->
+          <div style="border: 1px dashed;padding: 5px 5px 5px 5px;width: 50%;">
+            <div class="font-bold text-center text-xl   px-5 py-3" style="text-align: center;"><span
+                style="text-decoration: underline;font-size:24px"><strong>LABORATORY ANALYSIS</strong></span></div>
+            <div class="font-bold text-center text-xl   px-5 py-3" style="text-align: center;">&nbsp;</div>
+            <div class="overflow-hidden ">
+              <table class=" min-w-full rounded-xl"
+                style="margin-left: auto; margin-right: auto; width: 475px; height: 79px;position: relative;top: -14px;">
+                <thead>
+                  <tr class="bg-gray-50">
+                    <th class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize rounded-t-xl"
+                      style="width: 52.875px;" scope="col">&nbsp;</th>
+                    <th class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                      style="width: 79.8438px;text-align: left;font-size: 16px;" scope="col">Standards</th>
+                    <th class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                      style="width: 49.7031px;text-align: left;font-size: 16px;" scope="col">Result</th>
+                    <th class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                      style="width: 63.2812px;text-align: left;font-size: 16px;" scope="col">Account</th>
+                    <th class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize rounded-t-xl"
+                      style="width: 81.2969px;text-align: right;font-size: 16px;" scope="col">Difference</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-300 ">
+                  <tr class="bg-white transition-all duration-500 hover:bg-gray-50">
+                    <td class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900 "
+                      style="width: 52.875px;font-size: 20px;">FFA</td>
+                    <td *ngIf="purchaseDetailsReport?.labReportId?.ffaStandard<10"
+                      class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 79.8438px;text-align: left; font-size: 20px;position: relative;left: 12px;">
+                      {{purchaseDetailsReport?.labReportId?.ffaStandard | number:'1.2-2' }}</td>
+                    <td *ngIf="purchaseDetailsReport?.labReportId?.ffaStandard>9"
+                      class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 79.8438px;text-align: left; font-size: 20px;">
+                      {{purchaseDetailsReport?.labReportId?.ffaStandard | number:'1.2-2' }}</td>
+
+                    <td *ngIf="purchaseDetailsReport?.labReportId?.ffaResult<10" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 49.7031px;text-align: left; font-size: 20px;position: relative;left: 12px;">
+                      {{purchaseDetailsReport?.labReportId?.ffaResult | number:'1.2-2' }}</td>
+                        <td *ngIf="purchaseDetailsReport?.labReportId?.ffaResult>9" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 49.7031px;text-align: left; font-size: 20px;">
+                      {{purchaseDetailsReport?.labReportId?.ffaResult | number:'1.2-2' }}</td>
+
+
+                    <td *ngIf="purchaseDetailsReport?.labReportId?.ffaAccount<10" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 63.2812px;text-align: left; font-size: 20px;position: relative;left: 12px;">
+                      {{purchaseDetailsReport?.labReportId?.ffaAccount | number:'1.2-2' }}</td>
+
+                       <td *ngIf="purchaseDetailsReport?.labReportId?.ffaAccount>9" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 63.2812px;text-align: left; font-size: 20px;">
+                      {{purchaseDetailsReport?.labReportId?.ffaAccount | number:'1.2-2' }}</td>
+
+                    <td class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 81.2969px;text-align: right; font-size: 20px;">
+                      {{purchaseDetailsReport?.labReportId?.ffaDifference | number:'1.2-2' }}</td>
+                  </tr>
+                  <tr class="bg-white transition-all duration-500 hover:bg-gray-50">
+                    <td class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900 "
+                      style="width: 52.875px;font-size: 20px;">OIL</td>
+                    <td *ngIf="purchaseDetailsReport?.labReportId?.oilStandard<10" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 79.8438px;text-align: left; font-size: 20px;position: relative;left: 12px;">
+                      {{purchaseDetailsReport?.labReportId?.oilStandard | number:'1.2-2' }}</td>
+                       <td *ngIf="purchaseDetailsReport?.labReportId?.oilStandard>9" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 79.8438px;text-align: left; font-size: 20px;">
+                      {{purchaseDetailsReport?.labReportId?.oilStandard | number:'1.2-2' }}</td>
+
+                    <td *ngIf="purchaseDetailsReport?.labReportId?.oilResult<10" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 49.7031px;text-align: left; font-size: 20px;position: relative;left: 12px;">
+                      {{purchaseDetailsReport?.labReportId?.oilResult | number:'1.2-2' }}</td>
+                       <td *ngIf="purchaseDetailsReport?.labReportId?.oilResult>9" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 49.7031px;text-align: left; font-size: 20px;">
+                      {{purchaseDetailsReport?.labReportId?.oilResult | number:'1.2-2' }}</td>
+
+                    <td *ngIf="purchaseDetailsReport?.labReportId?.oilAccount<10" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 63.2812px;text-align: left; font-size: 20px;position: relative;left: 12px;">
+                      {{purchaseDetailsReport?.labReportId?.oilAccount | number:'1.2-2' }}</td>
+                      <td *ngIf="purchaseDetailsReport?.labReportId?.oilAccount>9" class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 63.2812px;text-align: left; font-size: 20px;">
+                      {{purchaseDetailsReport?.labReportId?.oilAccount | number:'1.2-2' }}</td>
+
+                    <td class="p-5 whitespace-nowrap text-sm leading-6 font-medium text-gray-900"
+                      style="width: 81.2969px;text-align: right; font-size: 20px;">
+                      {{purchaseDetailsReport?.labReportId?.oilDifference | number:'1.2-2' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+
+            </div>
+          </div>
+        </div>
+
+        <table style="height: 30px; margin-left: auto; margin-right: auto;position: relative;top: 18px; " width="100%">
+          <tbody>
+            <tr>
+              <td style="width: 130.391px; text-align: left;font-weight: 600;position: relative;left:7px;">Net Rate :
+                ₹{{netRate}}
+              </td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: right;"> &nbsp; </td>
+              <td style="width: 86.3906px; text-align: right;font-weight: 600;position: relative;right:7px;">
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+        <table border="1"
+          style="height: 30px; margin-left: auto; margin-right: auto;position: relative;top: 18px; border-style: dashed;border-collapse: collapse;"
+          width="100%">
+          <tbody>
+            <tr>
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;"><strong>Description</strong>
+              </td>
+              <td style="width: 139.719px; text-align: right;position: relative;right:7px;">
+                <strong>Additions(Rs)</strong>
+              </td>
+              <td style="width: 146.5px; text-align: right;position: relative;right:7px;">
+                <strong>Deductions(Rs)</strong>
+              </td>
+              <td style="width: 86.3906px; text-align: left;">&nbsp;</td>
+            </tr>
+            <!-- <tr>
+                    <td style="width: 130.391px; text-align: left;">Net Rate :</td>
+                    <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+                    <td style="width: 146.5px; text-align: right;"> ₹{{netRate}}</td>
+                    <td style="width: 86.3906px; text-align: left;">&nbsp;</td>
+                  </tr> -->
+            <tr>
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">Material Amount(Before
+                Premium/Rebate) :</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: right;position: relative;right:7px;">₹{{materialAmount}}</td>
+            </tr>
+            <tr>
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">Rebate for FFA :</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: right;position: relative;right:7px;"> ₹{{rebateForFFA}}</td>
+              <td style="width: 86.3906px; text-align: left;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">Rebate for Oil:</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: right;position: relative;right:7px;">₹{{rebateForOil}}</td>
+              <td style="width: 86.3906px; text-align: left;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">Premium for Oil:</td>
+              <td style="width: 139.719px; text-align: right;position: relative;right:7px;">₹{{premiumForOil}}</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: left;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">Net Bill Amount:</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: right;position: relative;right:7px;">₹{{netBillAmount}}</td>
+            </tr>
+            <tr>
+              <td style="width: 130.391px; text-align: left;">&nbsp;</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: left;">&nbsp;</td>
+            </tr>
+            <tr *ngIf="igstValue==0">
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">SGST Amount (2.5%):</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: right;position: relative;right:7px;">₹{{sgstAmount}}</td>
+            </tr>
+            <tr *ngIf="igstValue==0">
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">CGST Amount (2.5%):</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: right;position: relative;right:7px;">₹{{cgstAmount}}</td>
+            </tr>
+            <tr *ngIf="igstValue==1">
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">IGST Amount (5%):</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: right;position: relative;right:7px;">₹{{igstAmount}}</td>
+            </tr>
+            <tr>
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">Gross Billed Amount:</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: right;position: relative;right:7px;">₹{{grossBilledAmount}}</td>
+            </tr>
+            <tr>
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">Invoice Amount:</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: right;position: relative;right:7px;">
+                ₹{{purchaseDetailsReport?.invoiceAmount}}</td>
+            </tr>
+            <tr *ngIf="tdsFlag==1">
+              <td style="width: 130.391px; text-align: left;position: relative;left:7px;">TDS Amount:</td>
+              <td style="width: 139.719px; text-align: left;">&nbsp;</td>
+              <td style="width: 146.5px; text-align: left;">&nbsp;</td>
+              <td style="width: 86.3906px; text-align: right;position: relative;right:7px;">₹{{tdsAmount}}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-weight: 600;text-align: right; border: 1px dashed;padding: 5px;border-collapse: collapse;position: relative;right:1px;"
+          width="100%">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+          &nbsp; &nbsp; &nbsp;
+          &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+          &nbsp; &nbsp;Net Payble Amount:&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ₹{{payableAmount}} </p>
+
+
+        <div class="flex  justify-center items-center   mt-48 md:mt-36 ">
+          <div class="-m-1.5 overflow-x-auto">
+            <div class="border rounded-lg divide-y divide-gray-200 dark:border-gray-700 dark:divide-gray-700">
+              <div style="font-size: 12px; margin-left: auto; margin-right: auto;">&nbsp;</div>
+              <div style="font-size: 12px; margin-left: auto; margin-right: auto;">
+                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700"
+                  style="width: 1168px; height: 46px; display: block; margin-left: auto; margin-right: auto;">
+                  <tbody>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-lg font-bold dark:text-gray-200"
+                        style="width: 300px;font-weight: 600;position: relative;left:7px;">Rupees (In words):</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-lg font-bold dark:text-gray-200"
+                        style="width: 700px;font-weight: 600;">{{amountInWords}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- product section -->
+
+              <table style="height: 30px; margin-left: auto; margin-right: auto;border: 1px dashed;padding: 5px;"
+                width="100%">
+                <tbody>
+
+                  <tr>
+                    <td style="width: 260px;">Material Amount</td>
+                    <td style="width: 260px;text-align: right;">₹{{netBillAmount}}</td>
+                  </tr>
+                  <tr>
+                    <td style="width: 260px;">Hold Tax Amount</td>
+                    <td style="width: 260px;text-align: right;">₹{{holdTaxAmount}}</td>
+                  </tr>
+                  <!-- <tr>
+                        <td style="width: 260px;"><strong>TOTALS</strong></td>
+                        <td style="width: 260px;text-align: right;"><strong>₹{{totalDeitCreditAmount}}</strong></td>
+                      </tr>
+
+                      <tr>
+                        <td style="width: 260px;"><strong>Hold Tax Amount</strong></td>
+                        <td style="width: 260px;text-align: right;"><strong>₹{{totalDeitCreditAmount}}</strong></td>
+                      </tr> -->
+                </tbody>
+              </table>
+
+              <!-- product section end -->
+
+              <div *ngIf="purchaseDetailsReport?.invoiceAmount>0"
+                class="w-full mb-[64px] md:w-full bg-gray-500  mb:mb-0">
+                <div style="font-size: 12px; margin-left: auto; margin-right: auto;">&nbsp;</div>
+                <div style="font-size: 16px; margin-left: auto; margin-right: auto; text-align: center;">
+                  <strong><u>{{noteType}}</u></strong>
+                </div>
+                <div style="font-size: 12px; margin-left: auto; margin-right: auto;">&nbsp;</div>
+                <div style="font-size: 12px; margin-left: auto; margin-right: auto;">
+                  <table style="height: 30px; margin-left: auto; margin-right: auto;border: 1px dashed;padding: 5px;"
+                    width="100%">
+                    <tbody>
+                      <tr>
+                        <td style="width: 260px;font-size:14px;"><strong>S.No. : DR/B/5961</strong></td>
+                        <td style="width: 260px;font-size:12px;text-align: right;"><strong>Party Name:
+                            {{purchaseDetailsReport?.partyNameId?.name}}
+                          </strong></td>
+                      </tr>
+                      <tr>
+                        <td style="width: 260px;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">
+                          <strong>Particulars</strong>
+                        </td>
+                        <td style="width: 260px;text-align: right;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">
+                          <strong>Amount</strong>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 260px;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">Rate differenece
+                          against bill amout</td>
+                        <td style="width: 260px;text-align: right;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">
+                          ₹{{rateDifferenceAmount}}</td>
+
+                      </tr>
+
+
+                      <tr *ngIf="igstValue==0">
+                        <td style="width: 260px;">Input CGST @ 2.5%</td>
+                        <td style="width: 260px;text-align: right;">₹{{cgstDibitCreditAmount}}</td>
+                      </tr>
+                      <tr *ngIf="igstValue==0">
+                        <td style="width: 260px;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">Input SGST @ 2.5%</td>
+                        <td style="width: 260px;text-align: right;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">
+                          ₹{{sgstDibitCreditAmount}}</td>
+                      </tr>
+                      <tr *ngIf="igstValue==1">
+                        <td style="width: 260px;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">Input IGST @ 5%</td>
+                        <td style="width: 260px;text-align: right;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">
+                          ₹{{igstDibitCreditAmount}}</td>
+                      </tr>
+                      <tr>
+                        <td style="width: 260px;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">Totals</td>
+                        <td style="width: 260px;text-align: right;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">
+                          ₹{{totalDeitCreditAmount}}</td>
+                      </tr>
+                      <tr>
+                        <td style="width: 260px;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">Round-Off</td>
+                        <td style="width: 260px;text-align: right;border-bottom: 1px dashed rgba(0, 0, 0, 0.43);">
+                          ₹{{(Math.round(totalDeitCreditAmount)-totalDeitCreditAmount)| number:'1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                        <td style="width: 260px;"><strong>Final Amount</strong></td>
+                        <td style="width: 260px;text-align: right;">
+                          <strong>₹{{Math.round(totalDeitCreditAmount)}}</strong>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="font-size: 12px; margin-left: auto; margin-right: auto;">&nbsp;</div>
+                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700"
+                  style="width: 1168px; height: 46px; display: block; margin-left: auto; margin-right: auto;">
+                  <tbody>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-lg font-bold dark:text-gray-200"
+                        style="width: 300px;font-weight: 600;position: relative;left:7px;">Amount In Words :</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-lg font-bold dark:text-gray-200"
+                        style="width: 700px;font-weight: 600;"> {{amountDeitCreditInWords}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div style="font-size: 12px; margin-left: auto; margin-right: auto;">&nbsp;</div>
+
+              </div>
+              <!-- <div style="font-size: 12px; margin-left: auto; margin-right: auto;">&nbsp;</div>
+              <div style="font-size: 12px; margin-left: auto; margin-right: auto;">&nbsp;</div> -->
+              <div style="font-size: 12px; margin-left: auto; margin-right: auto;">
+                <table style="display: block; margin-left: auto; margin-right: auto;" width="1168">
+                  <tbody>
+                    <tr>
+                      <td style="width: 1168px;position: relative;left:7px;">Second test report if any should reach us
+                        within 10 days of our
+                        result.<br />Declaration -Subject to Cuttack Jurisdiction only.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- <div style="font-size: 12px; margin-left: auto; margin-right: auto;">&nbsp;</div>
+              <div style="display: block; margin-left: auto; margin-right: auto; font-size: 14px;">&nbsp;</div> -->
+              <div class="overflow-hidden" style="text-align: left;"><span
+                  style="margin-left: auto; margin-right: auto;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                  &nbsp;</span>&nbsp;&nbsp;</div>
+              <div class="font-bold text-lg mt-36 p-4" style="text-align: left;">&nbsp;</div>
+              <div class="font-bold text-lg mt-36 p-4"
+                style="text-align: left; margin-left: auto; margin-right: auto;width:1468px;">
+                <div class="font-bold text-base  md:text-lg " style="">
+                  <span style="text-align: left;position: relative;left:7px;">Prepared by</span> &nbsp;
+                  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<span style="text-align: center;">&nbsp; &nbsp; &nbsp; &nbsp;
+                    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                    &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp;
+                    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Checked by</span>&nbsp; &nbsp; &nbsp; &nbsp;
+                  &nbsp; &nbsp; &nbsp;
+                  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp;For Manmath Pattanaik &amp; Co.<br />&nbsp; &nbsp; &nbsp;
+                  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;
+                  &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Authorised Signatory
+                </div>
+              </div>
+              <div class="font-bold text-lg mt-36 p-4" style="text-align: left;">&nbsp;</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between   font-bold mx-auto max-w-[1268px] mt-20 mb-24">&nbsp;</div>
+        <div class="flex justify-between   font-bold mx-auto max-w-[1268px] mt-20 mb-24">&nbsp;</div>
+      </div>
+    </div>
+  </section>
+</div>

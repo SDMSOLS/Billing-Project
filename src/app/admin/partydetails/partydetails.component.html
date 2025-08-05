@@ -1,0 +1,248 @@
+<div class="bg-slate-200 flex h-screen">
+  <app-left-aside></app-left-aside>
+  <!-- /Sidebar -->
+
+  <div class="flex h-full w-full flex-col">
+    <!-- Navbar -->
+    <app-admin-header></app-admin-header>
+    <!-- /Navbar -->
+
+    <!-- Main -->
+    <div class="h-full overflow-hidden md:pl-10">
+      <main id="dashboard-main" class="h-[calc(100vh-10rem)] overflow-auto px-4 py-10">
+
+
+        <section class="bg-white p-1 xs:p-8">
+          <div class=" max-w-96 sm:max-w-5xl mx-auto border-t-4 border-blue-700 rounded-lg bg-white shadow-lg p-8">
+            <div class="sm:text-xl text-[12px] text-blue-700 font-bold mb-2">Add Party Details</div>
+            <div class="w-12 h-1 bg-blue-600 mb-4"></div>
+            <form [formGroup]="partyDetailsForm">
+              <div class="space-y-6">
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
+                  <div>
+                    <label for="Partyname" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Party Name: <span
+                        class="text-red-700">*</span></label>
+                    <input type="text"  formControlName="name" [(ngModel)]="name" id="Partyname"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="Partyname" value="" placeholder="Enter Your Party Name">
+                  </div>
+                  <div>
+                    <label for="Contactperson" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Contact
+                      Person: <span class="text-red-700">*</span></label>
+                    <input type="text" formControlName="contactPerson" [(ngModel)]="contactPerson" id="Contactperson"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="Contactperson" value="" placeholder="Enter Contact Person Name">
+                  </div>
+                      <div>
+                    <label for="Phonenumber" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Phone Number:
+                      </label>
+                    <input type="text" formControlName="phoneNumber" [(ngModel)]="phoneNumber" id="Phonenumber"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="Phonenumber" value="" placeholder="Enter Your Phone Number">
+                  </div>
+                 
+
+                </div>
+
+
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
+               <div>
+                    <label for="Mobilenumber" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Mobile Number:
+                      <span class="text-red-700">*</span></label>
+                    <input type="text" formControlName="mobileNumber" [(ngModel)]="mobileNumber" id="Mobilenumber"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="Mobilenumber" value="" placeholder="Enter Your Mobile Number">
+                  </div>
+                  <div>
+                    <label for="Whatsappnumber" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Whatsapp
+                      Number: <span class="text-red-700">*</span></label>
+                    <input type="text" formControlName="whatsappNumber" [(ngModel)]="whatsappNumber" id="Whatsappnumber"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="Whatsappnumber" value="" placeholder="Enter Your Whatsapp Number">
+                  </div>
+                    <div>
+                    <label for="address1" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Address Line 1:
+                      <span class="text-red-700">*</span></label>
+                    <textarea type="text" id="address1" formControlName="addressOne"  [(ngModel)]="addressOne"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="address1" value="" placeholder="Enter Your Address"></textarea>
+                  </div>
+               
+
+                </div>
+
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
+                     <div>
+                    <label for="address2" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Address Line 2:
+                      </label>
+                    <textarea type="text" id="address2" formControlName="addressTwo"  [(ngModel)]="addressTwo"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="address2" value="" placeholder="Enter Your Address"></textarea>
+                  </div>
+
+                    <div>
+                    <label for="country" class=" text-xs xs:text-sm font-medium text-gray-700 mb-1">Country: <span class="text-red-700">*</span></label> <select (change)="onChangeCountrys($event)" formControlName="country" [(ngModel)]="country"
+                        class="h-[38px] rounded-[5px] block w-full rounded-md border-gray-300 shadow-sm focus:border-[#8c0327] focus:ring-[#8c0327] focus:ring-opacity-50 p-2" style="background-color: #f6f6f6;">
+                        <option *ngFor="let countryLst of countryList" [value]="countryLst.id">
+                          {{countryLst.text}}</option>         
+                      </select>
+                  </div>
+                  <div>
+                    <label for="state" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">State: <span
+                        class="text-red-700">*</span></label><select (change)="onChangeState($event)" formControlName="state" [(ngModel)]="state"
+                        class="block w-full h-[38px] rounded-[5px] border-gray-300 shadow-sm focus:border-[#8c0327] focus:ring-[#8c0327] focus:ring-opacity-50 p-2" style="background-color: #f6f6f6;">
+                        <option *ngFor="let stateList of stateList" [value]="stateList.id">
+                          {{stateList.text}}</option>
+          
+                      </select>
+                  </div>
+                 
+
+                </div>
+            
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
+                   <div>
+                    <label for="city" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">City: <span
+                        class="text-red-700">*</span></label>
+                        <select formControlName="city" [(ngModel)]="city"
+                        class="block w-full h-[38px] rounded-[5px] border-gray-300 shadow-sm focus:border-[#8c0327] focus:ring-[#8c0327] focus:ring-opacity-50 p-2" style="background-color: #f6f6f6;">
+                        <option *ngFor="let cityList of cityList" [value]="cityList.id">{{
+                          cityList.text
+                          }}</option>
+          
+                      </select>
+                  </div>
+
+                  
+                  <div>
+                    <label for="Gstno" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">GST Number: </label>
+                    <input type="text" id="Gstno" formControlName="gstNo" [(ngModel)]="gstNo"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="Gstno"
+                      value="" placeholder="Enter Your GST Number">
+                  </div>
+                  <div>
+                    <label for="Email" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Email: </label>
+                    <input type="text" formControlName="emailId" [(ngModel)]="emailId" id="Email"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="Email"
+                      value="" placeholder="Enter Your Email">
+                  </div>
+                 
+
+                </div>
+
+
+                  <div class="grid sm:grid-cols-4 grid-cols-1 gap-6">
+                
+                  <div>
+                    <label for="Postalcode" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Zip/Postal Code:
+                      <span class="text-red-700">*</span></label>
+                    <input type="text" id="Postalcode" formControlName="postalCode" [(ngModel)]="postalCode"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="Postalcode" value="" placeholder="Enter Your Postal Code">
+                  </div>
+                  <div>
+                    <label for="Fax" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Fax: </label>
+                    <input type="text" id="Fax" formControlName="faxNo" [(ngModel)]="faxNo"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="Fax"
+                      value="" placeholder="Enter Your Fax Number">
+                  </div>
+                   <div>
+                      <label for="custom" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Customer Type:
+                      </label>
+
+                      <select formControlName="customerType" [(ngModel)]="customerType"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let customType of customerTypeList" [value]="customType.text"> {{ customType.text }}</option>
+                    </select> 
+                    </div>
+                    <div>
+                      <label for="custom" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">TDS Applicable:
+                      </label>
+
+                      <select formControlName="tdsType" [(ngModel)]="tdsType"
+                      class="h-[38px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let tdsType of tdsTypeList" [value]="tdsType.text"> {{ tdsType.text }}</option>
+                    </select> 
+                    </div>
+
+                </div>
+
+           
+
+                <div>
+                  <label for="Description" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Description:
+                  </label>
+                  <textarea type="text" id="Description" formControlName="description" [(ngModel)]="description"
+                    class="h-[85px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                    name="Description" value="" placeholder="Enter Your Description"></textarea>
+                </div>
+
+              </div>
+
+
+
+              <div class="mt-4 pt-6  flex justify-end">
+                <button *ngIf="saveBtn==1" type="submit" (click)="onClick()"
+                  class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Submit</button>
+                  <button *ngIf="saveBtn==0"  type="submit" (click)="onEdit()"
+                  class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Update</button>
+              </div>
+            </form>
+          </div>
+
+          <div class=" max-w-96 sm:max-w-5xl container mx-auto px-0 py-8">
+            <!-- User Table -->
+            <div class="overflow-x-auto bg-white rounded-lg shadow">
+                <table class="w-full table-auto">
+                    <thead>
+                        <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                            <th class="py-3 px-3 text-left">Sl.No</th>
+                            <th class="py-3 px-3 text-left">Party Name</th>
+                            <th class="py-3 px-3 text-left">Contact Person</th>
+                            <th class="py-3 px-3 text-left">Email </th>
+                            <th class="py-3 px-3 text-left">Whatsapp Number</th>
+                            <th class="py-3 px-3 text-left">Phone Number</th>
+                        
+                            <th class="py-3 px-3 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600 text-sm">
+                        <tr *ngFor="let partylst of partyDetailsList; let i = index;" class="border-b border-gray-200 hover:bg-gray-100">
+                            <td class="py-3 px-3 text-left">1</td>
+                            <td class="py-3 px-3 text-left">{{partylst.name}}</td>
+                            <td class="py-3 px-3 text-left">{{partylst.contactPerson}}</td>
+                            <td class="py-3 px-3 text-left">{{partylst.emailId}}</td>
+                            <td class="py-3 px-3 text-left">{{partylst.whatsappNumber}}</td>
+                            <td class="py-3 px-3 text-left">{{partylst.phoneNumber}}</td>
+                       
+                            <td class="py-3 px-3 text-center" >
+                                <div class="flex item-center justify-center">
+                                    <button (click)="onClick2(partylst)" class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                        </svg>
+                                    </button>
+                                    <!-- <button class="w-4 mr-2 transform hover:text-red-500 hover:scale-110">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button> -->
+                                </div>
+                            </td>
+                        </tr>
+                       
+                    </tbody>
+                </table>
+            </div>
+        
+           
+        </div>
+        </section>
+
+
+        
+      </main>
+    </div>
+    <!-- /Main -->
+  </div>
+</div>

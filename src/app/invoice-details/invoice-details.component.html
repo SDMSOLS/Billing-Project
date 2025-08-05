@@ -1,0 +1,403 @@
+<div class="bg-slate-200 flex h-screen">
+  <app-left-aside></app-left-aside>
+  <!-- /Sidebar -->
+
+  <div class="flex h-full w-full flex-col">
+    <!-- Navbar -->
+    <app-admin-header></app-admin-header>
+    <!-- /Navbar -->
+     
+           <main id="dashboard-main" class="h-[calc(100vh-10rem)] overflow-auto px-4 py-10">
+        <div class="flex gap-2 justify-center  flex-col md:flex-row p-1 ">
+
+          <div class=" max-w-96 sm:max-w-xl mx-auto border-t-4 border-blue-700 rounded-lg bg-white shadow-lg p-8">
+            <div class="sm:text-xl text-[12px] text-blue-700 font-bold mb-2">Purchase Details</div>
+            <div class="w-12 h-1 bg-blue-600 mb-4"></div>
+            <form [formGroup]="purchaseDetailsForm">
+              <div class="space-y-6">
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-2">
+                  <div>
+                    <label for="partyNameId" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Party Name:
+                      <span class="text-red-700">*</span></label>
+                    <select formControlName="partyNameId" [(ngModel)]="partyNameId" (change)="partySelect($event)"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let partydetails of partyDetailsList" [value]="partydetails.id"> {{
+                        partydetails.text }}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="reportType" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Report Type:
+                      <span class="text-red-700">*</span></label>
+                    <select formControlName="reportType" [(ngModel)]="reportType"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let reportType of reportTypeList" [value]="reportType.text"> {{ reportType.text }}
+                      </option>
+                    </select>
+                  </div>
+
+                   <div>
+                    <label for="registerParty" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Register Party:
+                      <span class="text-red-700">*</span></label>
+                    <select formControlName="registerParty" [(ngModel)]="registerParty"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let partyTypeResiter of partyTypeResiterOrNotList" [value]="partyTypeResiter.text"> {{ partyTypeResiter.text }}
+                      </option>
+                    </select>
+                  </div>
+
+                
+                </div>
+
+
+
+
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-2">
+                    <div>
+                    <label for="range" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Invoice No:<span
+                        class="text-red-700">*</span></label>
+                    <input type="text" id="range" formControlName="invoiceNo" [(ngModel)]="invoiceNo"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="range"
+                      value="" placeholder="Enter Your invoiceNo">
+                  </div>
+
+                  <div>
+                    <label for="price" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Date: <span
+                        class="text-red-700">*</span></label>
+                    <input id="title" name="title" formControlName="date" [(ngModel)]="date" type="date" tabindex="0"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2 " />
+                  </div>
+                  <div>
+                    <label for="productId" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Product Name:
+                      <span class="text-red-700">*</span></label>
+                    <select formControlName="productId" [(ngModel)]="productId" (change)="productTypeSelect($event)"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let product of productList" [value]="product.id"> {{ product.text }}</option>
+                    </select>
+                  </div>
+                  
+
+                </div>
+                <div class="grid sm:grid-cols-3 grid-cols-1 gap-2">
+                  <div>
+                    <label for="price" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Contracted Rate: <span
+                        class="text-red-700">*</span></label>
+                    <input type="text" id="price" formControlName="contractedRate" [(ngModel)]="contractedRate"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="price"
+                      value="" placeholder="Enter Your Price">
+                  </div>
+                  <div>
+                    <label for="branType" class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Bran Type:
+                      <span class="text-red-700">*</span></label>
+                    <select formControlName="branType" [(ngModel)]="branType"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let branType of branTypeList" [value]="branType.text"> {{ branType.text }}
+                      </option>
+                    </select>
+                  </div>             
+
+
+                  <div>
+                    <label for="vechileNo" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Vehicle No:
+                    </label>
+                    <input type="text" id="price" formControlName="vechileNo" [(ngModel)]="vechileNo"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2  uppercase" name="price"
+                      value="" placeholder="Enter Your Vehicle No">
+                  </div>
+                  
+
+                       
+
+                </div>
+
+                <div class="grid sm:grid-cols-2 grid-cols-1 gap-2">
+                  <div>
+                    <label for="Description" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Gross
+                      Weight(MT):
+                    </label>
+                    <input type="text" id="price" formControlName="grossWeight" [(ngModel)]="grossWeight"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="price"
+                      value="" placeholder="Enter Your Gross Weight">
+                  </div>
+                  <div>
+                    <label for="invoiceAmount" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Invoice
+                      Amount:
+                    </label>
+                    <input type="text" id="price" formControlName="invoiceAmount" [(ngModel)]="invoiceAmount"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="price"
+                      value="" placeholder="Enter Your Price">
+                  </div>
+                   <!-- <div>
+                    <label for="invoiceAmount" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Tax Type:
+                     <span class="text-red-700">*</span></label>
+                   <select formControlName="taxType" [(ngModel)]="taxType"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let taxType of taxTypeList" [value]="taxType.text"> {{ taxType.text }}
+                      </option>
+                    </select>
+                  </div> -->
+                </div>
+
+              </div>
+            </form>
+
+          </div>
+
+          <div class=" max-w-96 sm:max-w-xl mx-auto border-t-4 border-blue-700 rounded-lg bg-white shadow-lg p-8">
+            <div class="sm:text-xl text-[12px] text-blue-700 font-bold mb-2">Quantity Details</div>
+            <div class="w-12 h-1 bg-blue-600 mb-4"></div>
+            <form [formGroup]="quantityDetailsForm">
+              <div class="space-y-6">
+                <div class="grid sm:grid-cols-2 grid-cols-1 gap-2">
+
+                  <div>
+                    <label for="Description" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">No Of Bags:
+                    </label>
+                    <input type="number" id="price" formControlName="noOfBags" [(ngModel)]="noOfBags"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" name="price"
+                      value="" placeholder="No Of Bags">
+                  </div>
+
+                  <div>
+                    <label for="Description" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Type Of Bags:
+                    </label>
+                    <select formControlName="typeOfBags" [(ngModel)]="typeOfBags" (change)="bagSelect($event)"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                      <option *ngFor="let typeOfBagsLst of bagDetailsList" [value]="typeOfBagsLst.id"> {{
+                        typeOfBagsLst.text }}</option>
+                    </select>
+                  </div>
+
+                </div>
+                <div class="grid sm:grid-cols-1 grid-cols-1 gap-2">
+
+                  <div>
+                    <label for="Description" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Bag Weight(MT):
+                    </label>
+                    <input type="text" id="bagWeight" formControlName="bagWeight" [(ngModel)]="bagWeight"
+                      class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                      name="bagWeight" value="" placeholder="Enter Your Bag Weight" readonly>
+                  </div>
+                </div>
+                <div>
+                  <label for="Description" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 ">Net Weight(MT):
+                  </label>
+                  <input type="text" id="netWeight" formControlName="netWeight" [(ngModel)]="netWeight"
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2"
+                    name="netWeight" value="" placeholder="Enter Your Net Weight" readonly>
+                </div>
+              </div>
+
+
+
+
+            </form>
+            <!-- <div class="mt-12 pt-2  flex justify-end mr-2">
+          <button (click)="purchaseDetailsSave()" type="submit"
+            class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Submit</button>
+
+        </div> -->
+
+          </div>
+
+
+
+        </div>
+        
+  <!-- <app-lab-report></app-lab-report> -->
+
+  <div class="flex h-full w-full flex-col">
+  <!-- Main -->
+  <div class=" ">
+    <main id="dashboard-main" class="h-[calc(100vh-10rem)] md:px-0  px-4 py-2">
+
+
+      <section class=" p-1 xs:p-1">
+        <div class=" max-w-96 sm:max-w-9xl mx-auto border-t-4 border-blue-700 rounded-lg bg-white shadow-lg p-8">
+          <div class="sm:text-xl text-[12px] text-blue-700 font-bold mb-2">Lab Report</div>
+          <div class="w-12 h-1 bg-blue-600 mb-4"></div>
+          <form action="#" [formGroup]="labReportForm">
+            <div class="space-y-6">
+              <div class="grid sm:grid-cols-4 grid-cols-1 gap-4">
+                <!-- <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Purchase Id</label>
+                  <select formControlName="purchaseId" [(ngModel)]="purchaseId" (change)="purchaseInvoiceSelect($event)"
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2">
+                    <option *ngFor="let purchase of purchaseList" [value]="purchase.id"> {{
+                      purchase.text }}</option>
+                  </select>
+                </div> -->
+                <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">FFA Standard</label>
+                  <input id="title" name="title" formControlName="ffaStandard" [(ngModel)]="ffaStandard" type="name"
+                    tabindex="0" readonly
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                </div>
+                <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Oil Standard</label>
+                  <input id="title" name="title" formControlName="oilStandard" [(ngModel)]="oilStandard" type="name"
+                    tabindex="0" readonly
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                </div>
+                 <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">FFA Result</label>
+                  <input id="title" name="title" (keyup)="fffDifferenceEntry($event)" formControlName="ffaResult"
+                    [(ngModel)]="ffaResult" type="name" tabindex="0"
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                </div>
+                <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Oil Result</label>
+                  <input id="title" name="title" (keyup)="oilDifferenceEntry($event)" formControlName="oilResult"
+                    [(ngModel)]="oilResult" type="name" tabindex="0"
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                </div>
+              </div>
+             
+              <div class="grid sm:grid-cols-4 grid-cols-1 gap-4">
+                   <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">FFA Difference</label>
+                  <input id="ffaDifference" name="ffaDifference" formControlName="ffaDifference"
+                    [(ngModel)]="ffaDifference" type="name" tabindex="0" readonly
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                </div>
+                <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Oil Difference</label>
+                  <input id="oilDifference" name="oilDifference" formControlName="oilDifference"
+                    [(ngModel)]="oilDifference" type="name" tabindex="0" readonly
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                </div>
+                <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">FFA Account</label>
+                  <input id="ffaAccount" name="ffaAccount" formControlName="ffaAccount" [(ngModel)]="ffaAccount"
+                    type="name" tabindex="0" readonly
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                </div>
+                <div>
+                  <label class="text-xs xs:text-sm font-medium text-gray-700 mb-1">Oil Account</label>
+                  <input id="oilAccount" name="oilAccount" formControlName="oilAccount" [(ngModel)]="oilAccount"
+                    type="name" tabindex="0" readonly
+                    class="h-[35px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-2" />
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-6 flex justify-end">
+              <button *ngIf="saveBtn==1" type="submit" (click)="onClick()"
+                class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                Submit
+              </button>
+            </div>
+
+            <button *ngIf="saveBtn==0" type="submit" (click)="onEdit()"
+                 class="font-medium text-white bg-black rounded mt-5 px-5 py-2 tracking-wide right-0">Update
+               </button>
+
+          </form>
+        </div>
+
+        <!-- <div class=" max-w-96 sm:max-w-7xl container mx-auto px-0 py-8">
+           
+            <div class="overflow-x-auto bg-white rounded-lg shadow">
+              <table class="w-full table-auto">
+                <thead>
+                  <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                    <th class="py-3 px-3 text-left">Sl.No</th>
+                    <th class="py-3 px-3 text-left">Invoice Date</th>
+                    <th class="py-3 px-3 text-left">Invoice No</th>
+                    <th class="py-3 px-3 text-left">Product Name </th>
+                    <th class="py-3 px-3 text-left">FFA Result</th>
+                    <th class="py-3 px-3 text-left">Oil Result</th>
+
+                    <th class="py-3 px-3 text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="text-gray-600 text-sm">
+                  <tr *ngFor="let labReportDetails of labReportDetailsList; let i = index;" class="border-b border-gray-200 hover:bg-gray-100">
+                            <td class="py-3 px-3 text-left">{{i+1}}</td>
+                            <td class="py-3 px-3 text-left">{{labReportDetails.purchaseId.date}}</td>
+                            <td class="py-3 px-3 text-left">{{labReportDetails.purchaseId.invoiceNo}}</td>
+                            <td class="py-3 px-3 text-left">{{labReportDetails.partyNameId}}</td>
+                            <td class="py-3 px-3 text-left">{{labReportDetails.ffaResult}}</td>
+                            <td class="py-3 px-3 text-left">{{labReportDetails.oilResult}}</td>
+                       
+                           
+                        </tr>
+                       
+                </tbody>
+              </table>
+            </div>
+
+
+          </div> -->
+      </section>
+
+
+
+    </main>
+  </div>
+  <!-- /Main -->
+</div>
+<!----------lab report end------->
+
+        <div class=" max-w-96 sm:max-w-6xl container mx-auto px-0 py-64 md:py-8">
+          <!-- User Table -->
+          <div class="overflow-x-auto bg-white rounded-lg shadow">
+            <table class="w-full table-auto">
+              <thead>
+                <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                  <th class="py-3 px-3 text-left">Sl.No</th>
+                  <th class="py-3 px-3 text-left">Party Name</th>
+                  <th class="py-3 px-3 text-left">Report Type</th>
+                  <th class="py-3 px-3 text-left">Invoice No</th>
+                  <th class="py-3 px-3 text-left">Product Name</th>
+                  <th class="py-3 px-3 text-left">Contracted Rate</th>
+                  <th class="py-3 px-3 text-left">Gross Weight</th>
+                  <th class="py-3 px-3 text-left">Vechile No</th>
+
+                  <th class="py-3 px-3 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="text-gray-600 text-sm">
+                <tr *ngFor="let purchaseDetails of purchaseDetailsList; let i = index;"
+                  class="border-b border-gray-200 hover:bg-gray-100">
+                  <td class="py-3 px-3 text-left">{{i+1}}</td>
+                  <td class="py-3 px-3 text-left">{{purchaseDetails.partyNameId.name}}</td>
+                  <td class="py-3 px-3 text-left">{{purchaseDetails.reportType}}</td>
+                  <td class="py-3 px-3 text-left">{{purchaseDetails.invoiceNo}}</td>
+                  <td class="py-3 px-3 text-left">{{purchaseDetails.productId.productName}}</td>
+                  <td class="py-3 px-3 text-left">{{purchaseDetails.contractedRate}}</td>
+                  <td class="py-3 px-3 text-left">{{purchaseDetails.grossWeight}}</td>
+                  <td class="py-3 px-3 text-left">{{purchaseDetails.vechileNo}}</td>
+
+                  <td class="py-3 px-3 text-center">
+                    <div class="flex item-center justify-center">
+                      <button class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110"
+                        (click)="onClick2(purchaseDetails)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                      </button>
+                     
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+
+        </div>
+
+
+
+
+      </main>
+
+
+      
+   
+
+  </div>
+</div>
+
+<!-- grid -->
